@@ -202,7 +202,7 @@ def _pdf_with_reportlab(destination: Path) -> None:
         canvas.line(46, 47, 549, 47)
         canvas.setFont("Helvetica", 8)
         canvas.setFillColor(colors.HexColor("#537184"))
-        canvas.drawString(46, 34, "CelestBIP - Guide gratuit - Edition de travail")
+        canvas.drawString(46, 34, "CelestBIP - Guide gratuit - Version 1.0")
         canvas.drawRightString(549, 34, f"Page {doc.page}")
         canvas.restoreState()
 
