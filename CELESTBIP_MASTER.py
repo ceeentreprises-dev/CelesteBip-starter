@@ -117,7 +117,7 @@ HTML_TEMPLATE = '''<!doctype html>
 <link rel="stylesheet" href="style.css"></head>
 <body><a class="skip" href="#contenu">Aller au contenu</a>
 <header><div class="wrap nav"><a href="#accueil" class="logo" aria-label="CelestBIP accueil">Celest<span>BIP</span></a>
-<nav aria-label="Navigation principale"><a href="#projet">Le projet</a><a href="#guide">PDF gratuit</a><a href="#soutenir">Soutenir</a></nav></div></header>
+<nav aria-label="Navigation principale"><a href="#projet">Le projet</a><a href="#guide">PDF gratuit</a><a href="#feuille-de-route">Feuille de route</a><a href="#soutenir">Soutenir</a></nav></div></header>
 <main id="contenu"><section id="accueil" class="hero"><img class="hero-art" src="hero.svg" alt="" aria-hidden="true">
 <div class="wrap hero-content"><p class="eyebrow">Projet indépendant · Humain × IA</p>
 <h1>L'humain d'abord.<br><span class="shine">L'IA pour apprendre et créer.</span></h1>
@@ -133,6 +133,12 @@ HTML_TEMPLATE = '''<!doctype html>
 <p class="muted">Il ne prétend pas installer une superintelligence ni fournir une application propriétaire. Il explique comment commencer, vérifier les réponses et protéger ses données.</p>
 <a class="button" href="installer-celestbip-soi-meme.pdf" download>Télécharger gratuitement le PDF</a></div>
 <aside class="note">Libre d'accès. Sans inscription. Sans abonnement obligatoire. Le guide et cette page restent disponibles à tout moment, tant que le site est hébergé.</aside></div></section>
+<section id="feuille-de-route"><div class="wrap"><p class="eyebrow">Vision et plan futur</p><h2>Vers une gestion de projets assistée par l'IA, sous contrôle humain.</h2>
+<p class="section-intro">CelestBIP teste comment des assistants d'IA peuvent prendre en charge une grande partie du travail répétitif d'un petit projet : rédiger, organiser, vérifier, publier. Une personne garde toujours la décision finale, surtout pour l'argent, les données et ce qui est publié.</p>
+<div class="grid"><article class="card"><span class="num">01</span><h3>Aujourd'hui</h3><p>Ce site et un guide PDF gratuit pour configurer soi-même un assistant pédagogique.</p></article>
+<article class="card"><span class="num">02</span><h3>Ensuite</h3><p>Partager les instructions qui fonctionnent : modèles de consignes, listes de vérification, méthodes pour travailler avec plusieurs assistants.</p></article>
+<article class="card"><span class="num">03</span><h3>Plus tard</h3><p>Publier ouvertement nos essais de gestion autonome par l'IA : ce qui marche, ce qui échoue, et les garde-fous retenus.</p></article></div>
+<p class="muted">Principes : outils gratuits ou libres d'abord, aucune donnée personnelle collectée, résultats montrés tels qu'ils sont. Cette feuille de route est une intention, pas un engagement ni une promesse de résultat.</p></div></section>
 <section id="soutenir"><div class="wrap"><div class="support"><p class="eyebrow">Soutien volontaire</p><h2>Un soutien libre, pour une idée utile à tous.</h2>
 <p>Si CelestBIP vous parle, vous pourrez soutenir sa construction. Le projet vise une utilité collective, sans avantage privé réservé aux contributeurs. Il n'est ni une association reconnue d'utilité publique, ni une offre d'investissement.</p>
 {{SUPPORT_BLOCK}}
@@ -430,7 +436,8 @@ def checks() -> list:
     check(all((DIST / p).exists() for p in LEGAL_PAGES) if "mentions-legales.html" in site else True,
           "legal_links_resolve")
     check('lang="fr-CH"' in site, "french_locale")
-    check('href="#projet"' in site and 'href="#soutenir"' in site, "internal_navigation")
+    check(all(f'href="#{a}"' in site and f'id="{a}"' in site for a in ("projet", "guide", "feuille-de-route", "soutenir")),
+          "internal_navigation")
     check("newsletter" not in site.lower(), "no_newsletter")
     check("s'abonner" not in site.lower(), "no_forced_subscription")
     check("paypal" not in site.lower() and "stripe" not in site.lower(), "no_payment_provider")
