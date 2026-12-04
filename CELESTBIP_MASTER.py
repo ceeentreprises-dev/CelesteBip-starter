@@ -406,7 +406,7 @@ def build() -> dict:
     pdf_engine = make_pdf(DIST / GUIDE)
     summary = {"brand": BRAND, "pages_web": 1, "pdf": GUIDE, "payments_active": bool(support),
                "public_release_approved": False, "pdf_engine": pdf_engine,
-               "files": {f: hashlib.sha256((DIST / f).read_bytes()).hexdigest() for f in PUBLIC_FILES}}
+               "files": {f: hashlib.sha256((DIST / f).read_bytes()).hexdigest() for f in published_files()}}
     (DIST / "build-manifest.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return summary
@@ -427,6 +427,8 @@ def checks() -> list:
     check(f'href="{GUIDE}"' in site, "pdf_download_link")
     check((DIST / GUIDE).read_bytes().startswith(b"%PDF-"), "real_pdf_file")
     check("noindex,nofollow" in site, "no_public_indexation_without_approval")
+    check(all((DIST / p).exists() for p in LEGAL_PAGES) if "mentions-legales.html" in site else True,
+          "legal_links_resolve")
     check('lang="fr-CH"' in site, "french_locale")
     check('href="#projet"' in site and 'href="#soutenir"' in site, "internal_navigation")
     check("newsletter" not in site.lower(), "no_newsletter")
@@ -441,6 +443,11 @@ def checks() -> list:
     return failures
 
 
+def published_files() -> tuple:
+    """Fichiers à mettre en ligne : le site, plus les pages légales si elles ont été générées."""
+    return PUBLIC_FILES + tuple(p for p in LEGAL_PAGES if (DIST / p).exists())
+
+
 def package() -> Path:
     build()
     issues = checks()
@@ -449,7 +456,7 @@ def package() -> Path:
     RELEASE.mkdir(exist_ok=True)
     path = RELEASE / "CELESTBIP_SITE_PREVIEW_NON_PUBLIE.zip"
     with ZipFile(path, "w", ZIP_DEFLATED) as z:
-        for name in PUBLIC_FILES:
+        for name in published_files():
             z.write(DIST / name, name)
         z.write(DIST / "build-manifest.json", "build-manifest.json")
     return path

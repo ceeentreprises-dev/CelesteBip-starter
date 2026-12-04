@@ -79,6 +79,16 @@ class BuildTests(unittest.TestCase):
         path = cb.package()
         self.assertTrue(path.exists())
 
+    def test_package_includes_legal_pages(self):
+        cb.LEGAL_FILE.write_text(json.dumps({"name": "Test", "city": "Bex", "canton": "Vaud",
+                                             "email": "contact@exemple.ch"}), encoding="utf-8")
+        from zipfile import ZipFile
+        with ZipFile(cb.package()) as z:
+            names = set(z.namelist())
+        self.assertTrue({"mentions-legales.html", "confidentialite.html"} <= names)
+        manifest = json.loads((cb.DIST / "build-manifest.json").read_text(encoding="utf-8"))
+        self.assertIn("confidentialite.html", manifest["files"])
+
 
 if __name__ == "__main__":
     unittest.main()
