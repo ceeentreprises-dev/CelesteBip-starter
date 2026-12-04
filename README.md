@@ -25,7 +25,7 @@ python CELESTBIP_MASTER.py serve      # aperçu privé sur http://127.0.0.1:8787
 | Commande | Effet |
 |---|---|
 | `build` | Génère `dist/` : `index.html`, `style.css`, `hero.svg`, le guide PDF, `robots.txt` |
-| `test` | Lance 17 contrôles automatiques sur le résultat |
+| `test` | Lance 18 contrôles automatiques sur le résultat |
 | `serve` | Aperçu local uniquement (127.0.0.1), jamais exposé sur Internet |
 | `package` | Crée une archive ZIP de prévisualisation (après réussite des tests) |
 | `status` | Affiche l'empreinte SHA-256 de chaque fichier généré |
@@ -39,6 +39,16 @@ Tests unitaires : `python -m unittest discover -s tests -v`
 - **Aucun paiement** n'est affiché par défaut. Les coordonnées de soutien n'apparaissent que si un fichier local `support-approved.json` (jamais publié, voir `.gitignore`) contient trois validations explicites et un IBAN suisse à la somme de contrôle valide.
 - **Page en `noindex`** : rien n'est indexé par les moteurs de recherche tant que vous ne l'avez pas décidé.
 - **Aucune dépendance obligatoire.** Si `reportlab` est installé, le PDF est plus soigné ; sinon un PDF de secours est produit avec la bibliothèque standard Python.
+
+## Pages légales (facultatif)
+
+Crée un fichier local `legal-info.json` (jamais publié, voir `.gitignore`) :
+
+```json
+{"name": "Ton nom ou ton entreprise", "city": "Ville", "canton": "VD", "email": "contact@exemple.ch"}
+```
+
+Au prochain `build`, les pages « Mentions légales » et « Confidentialité » sont générées et liées en bas de page. Sans ce fichier, aucune n'est créée. Ce sont des modèles, pas un avis juridique.
 
 ## Ce que ce projet n'est pas
 

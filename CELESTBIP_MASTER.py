@@ -30,6 +30,8 @@ RELEASE = ROOT / "release"
 GUIDE = "installer-celestbip-soi-meme.pdf"
 PUBLIC_FILES = ("index.html", "style.css", "hero.svg", GUIDE, "robots.txt")
 CONFIG_FILE = ROOT / "support-approved.json"
+LEGAL_FILE = ROOT / "legal-info.json"  # local, jamais publié (voir .gitignore)
+LEGAL_PAGES = ("mentions-legales.html", "confidentialite.html")
 
 BRAND = "CelestBIP"
 
@@ -108,10 +110,14 @@ HTML_TEMPLATE = '''<!doctype html>
 <meta name="description" content="CelestBIP : une initiative indépendante pour comprendre l'intelligence artificielle, partager des connaissances et favoriser les projets utiles.">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>CelestBIP | Humain × IA</title>
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="CelestBIP | Humain × IA">
+<meta property="og:description" content="Comprendre l'intelligence artificielle, apprendre et partager. Guide PDF gratuit, sans inscription.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071321'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='19' font-weight='800' text-anchor='middle' fill='%2329b3f3'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css"></head>
 <body><a class="skip" href="#contenu">Aller au contenu</a>
 <header><div class="wrap nav"><a href="#accueil" class="logo" aria-label="CelestBIP accueil">Celest<span>BIP</span></a>
-<nav aria-label="Navigation principale"><a href="#projet">Le projet</a><a href="#guide">PDF gratuit</a><a href="#soutenir">Soutenir</a></nav></div></header>
+<nav aria-label="Navigation principale"><a href="#projet">Le projet</a><a href="#guide">PDF gratuit</a><a href="#feuille-de-route">Feuille de route</a><a href="#soutenir">Soutenir</a></nav></div></header>
 <main id="contenu"><section id="accueil" class="hero"><img class="hero-art" src="hero.svg" alt="" aria-hidden="true">
 <div class="wrap hero-content"><p class="eyebrow">Projet indépendant · Humain × IA</p>
 <h1>L'humain d'abord.<br><span class="shine">L'IA pour apprendre et créer.</span></h1>
@@ -127,12 +133,18 @@ HTML_TEMPLATE = '''<!doctype html>
 <p class="muted">Il ne prétend pas installer une superintelligence ni fournir une application propriétaire. Il explique comment commencer, vérifier les réponses et protéger ses données.</p>
 <a class="button" href="installer-celestbip-soi-meme.pdf" download>Télécharger gratuitement le PDF</a></div>
 <aside class="note">Libre d'accès. Sans inscription. Sans abonnement obligatoire. Le guide et cette page restent disponibles à tout moment, tant que le site est hébergé.</aside></div></section>
+<section id="feuille-de-route"><div class="wrap"><p class="eyebrow">Vision et plan futur</p><h2>Vers une gestion de projets assistée par l'IA, sous contrôle humain.</h2>
+<p class="section-intro">CelestBIP teste comment des assistants d'IA peuvent prendre en charge une grande partie du travail répétitif d'un petit projet : rédiger, organiser, vérifier, publier. Une personne garde toujours la décision finale, surtout pour l'argent, les données et ce qui est publié.</p>
+<div class="grid"><article class="card"><span class="num">01</span><h3>Aujourd'hui</h3><p>Ce site et un guide PDF gratuit pour configurer soi-même un assistant pédagogique.</p></article>
+<article class="card"><span class="num">02</span><h3>Ensuite</h3><p>Partager les instructions qui fonctionnent : modèles de consignes, listes de vérification, méthodes pour travailler avec plusieurs assistants.</p></article>
+<article class="card"><span class="num">03</span><h3>Plus tard</h3><p>Publier ouvertement nos essais de gestion autonome par l'IA : ce qui marche, ce qui échoue, et les garde-fous retenus.</p></article></div>
+<p class="muted">Principes : outils gratuits ou libres d'abord, aucune donnée personnelle collectée, résultats montrés tels qu'ils sont. Cette feuille de route est une intention, pas un engagement ni une promesse de résultat.</p></div></section>
 <section id="soutenir"><div class="wrap"><div class="support"><p class="eyebrow">Soutien volontaire</p><h2>Un soutien libre, pour une idée utile à tous.</h2>
 <p>Si CelestBIP vous parle, vous pourrez soutenir sa construction. Le projet vise une utilité collective, sans avantage privé réservé aux contributeurs. Il n'est ni une association reconnue d'utilité publique, ni une offre d'investissement.</p>
 {{SUPPORT_BLOCK}}
 <p class="disclosure">Les fonds éventuels serviront à la préparation, au travail humain nécessaire, au fonctionnement et aux développements du projet. Un budget détaillé sera présenté avant toute collecte. Aucun résultat ni remboursement n'est promis.</p>
 </div></div></section></main>
-<footer><div class="wrap foot"><div><strong>CelestBIP</strong> · Idées · Outils · Avenir</div><div>Projet indépendant en préparation · Aucune collecte activée sur cette page à ce jour.</div></div></footer>
+<footer><div class="wrap foot"><div><strong>CelestBIP</strong> · Idées · Outils · Avenir{{LEGAL_LINKS}}</div><div>Projet indépendant en préparation · Aucune collecte activée sur cette page à ce jour.</div></div></footer>
 </body></html>'''
 
 GUIDE_SECTIONS = [
@@ -235,25 +247,25 @@ def _pdf_with_reportlab(destination: Path) -> None:
 
 def _pdf_without_dependency(destination: Path) -> None:
     """Fallback PDF 3 pages, bibliothèque standard, Helvetica/WinAnsi; texte sélectionnable."""
-    page1 = ["CelestBIP - Comment demarrer soi-meme", "Guide gratuit - Version de travail", "",
-             "CelestBIP propose une methode simple pour explorer l'IA.",
+    page1 = ["CelestBIP - Comment démarrer soi-même", "Guide gratuit - Version de travail", "",
+             "CelestBIP propose une méthode simple pour explorer l'IA.",
              "Ce guide configure un assistant existant, pas une superintelligence.", "",
              "1. Choisissez un service d'IA que vous connaissez.",
              "2. Ouvrez une nouvelle conversation.",
-             "3. Copiez le texte propose sur la page suivante.",
+             "3. Copiez le texte proposé sur la page suivante.",
              "4. Testez-le avec une question simple.", "",
              "Utilisez des outils gratuits lorsque c'est possible.",
-             "Ne confiez aucun secret ni aucune donnee personnelle sensible."]
-    page2 = ["INSTRUCTIONS A COPIER DANS VOTRE ASSISTANT IA", ""]
+             "Ne confiez aucun secret ni aucune donnée personnelle sensible."]
+    page2 = ["INSTRUCTIONS À COPIER DANS VOTRE ASSISTANT IA", ""]
     for ln in STARTER_PROMPT.splitlines():
         page2.extend(textwrap.wrap(ln, width=81, break_long_words=False) or [""])
     page3 = ["PREMIERS ESSAIS", "",
-             "Demandez : Explique-moi une IA generative en cinq phrases.",
+             "Demandez : Explique-moi une IA générative en cinq phrases.",
              "Demandez : Guide-moi pour apprendre un nouveau sujet.", "",
-             "Gardez un esprit critique. Verifiez les informations importantes.",
+             "Gardez un esprit critique. Vérifiez les informations importantes.",
              "L'assistant peut se tromper et ne remplace pas un professionnel.", "",
-             "CelestBIP est un projet independant en preparation.",
-             "Acces libre, aucun compte CelestBIP requis, aucun don obligatoire."]
+             "CelestBIP est un projet indépendant en préparation.",
+             "Accès libre, aucun compte CelestBIP requis, aucun don obligatoire."]
     pages = [page1, page2, page3]
     objs = []
 
@@ -325,6 +337,50 @@ def load_approved_support():
     return {"iban": re.sub(r"\s+", "", c["iban"]).upper(), "beneficiary": beneficiary}
 
 
+def load_legal():
+    """Identité de l'éditeur, lue dans un fichier local. Sans elle, aucune page légale n'est publiée."""
+    if not LEGAL_FILE.exists():
+        return None
+    c = json.loads(LEGAL_FILE.read_text(encoding="utf-8"))
+    info = {k: str(c.get(k, "")).strip() for k in ("name", "city", "canton", "email")}
+    if not all(info.values()) or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", info["email"]):
+        raise ValueError("legal-info.json : name, city, canton et email valides requis")
+    info["address"] = str(c.get("address", "")).strip()  # facultatif : rue et NPA
+    return info
+
+
+def legal_pages(info) -> dict:
+    """Modèles de mentions légales et de confidentialité (nLPD suisse). Pas un avis juridique."""
+    name, city, canton, email = (escape(info[k]) for k in ("name", "city", "canton", "email"))
+    where = escape(info.get("address") or city)
+    head = ('<!doctype html>\n<html lang="fr-CH"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex,nofollow"><title>{t} | CelestBIP</title>'
+            '<link rel="stylesheet" href="style.css"></head>\n<body><main class="wrap" style="padding:60px 0">'
+            '<p><a href="index.html">← Retour à l\'accueil</a></p><h1 style="font-size:2.2rem">{t}</h1>')
+    tail = '</main></body></html>'
+    mentions = head.format(t="Mentions légales") + (
+        f'<p><strong>Éditeur :</strong> {name}, {where} ({canton}), Suisse.</p>'
+        f'<p><strong>Contact :</strong> <a href="mailto:{email}">{email}</a></p>'
+        '<p>CelestBIP est un projet indépendant. Ce site n\'est pas une association reconnue d\'utilité publique '
+        'et ne constitue pas une offre d\'investissement. Les contenus sont fournis à titre informatif, '
+        'sans garantie, et ne remplacent aucun conseil juridique, médical ou financier.</p>'
+        '<p>Le code du générateur est publié sous licence MIT. Les contenus éditoriaux restent la propriété de leur éditeur.</p>'
+    ) + tail
+    privacy = head.format(t="Confidentialité") + (
+        f'<p><strong>Responsable :</strong> {name}, {where} ({canton}) · <a href="mailto:{email}">{email}</a></p>'
+        '<p>Ce site ne contient ni cookie, ni formulaire, ni outil de mesure d\'audience, ni contenu chargé depuis un service tiers. '
+        'Nous ne collectons aucune donnée personnelle de manière active.</p>'
+        '<p>Comme tout serveur web, l\'hébergeur du site peut enregistrer temporairement l\'adresse IP et l\'heure de la visite '
+        'dans ses journaux techniques, pour la sécurité et le bon fonctionnement. Ces journaux ne sont pas utilisés par l\'éditeur '
+        'pour identifier les visiteurs.</p>'
+        f'<p>Si vous nous écrivez, nous utilisons votre message et votre adresse uniquement pour vous répondre. '
+        f'Selon la loi suisse sur la protection des données, vous pouvez demander l\'accès, la correction ou la suppression '
+        f'de vos données en écrivant à <a href="mailto:{email}">{email}</a>.</p>'
+    ) + tail
+    return dict(zip(LEGAL_PAGES, (mentions, privacy)))
+
+
 def support_html(bank) -> str:
     if bank is None:
         return ('<div class="note"><strong>Contributions non ouvertes pour le moment.</strong> '
@@ -341,7 +397,13 @@ def support_html(bank) -> str:
 def build() -> dict:
     DIST.mkdir(exist_ok=True)
     support = load_approved_support()
-    html = HTML_TEMPLATE.replace("{{SUPPORT_BLOCK}}", support_html(support))
+    legal = load_legal()
+    links = ' · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a>' if legal else ""
+    for page in LEGAL_PAGES:
+        (DIST / page).unlink(missing_ok=True)
+    for page, content in (legal_pages(legal) if legal else {}).items():
+        (DIST / page).write_text(content, encoding="utf-8")
+    html = HTML_TEMPLATE.replace("{{SUPPORT_BLOCK}}", support_html(support)).replace("{{LEGAL_LINKS}}", links)
     if support:
         html = html.replace("Aucune collecte activée sur cette page à ce jour.",
                             "Coordonnées de soutien volontaire affichées après validation.")
@@ -352,7 +414,7 @@ def build() -> dict:
     pdf_engine = make_pdf(DIST / GUIDE)
     summary = {"brand": BRAND, "pages_web": 1, "pdf": GUIDE, "payments_active": bool(support),
                "public_release_approved": False, "pdf_engine": pdf_engine,
-               "files": {f: hashlib.sha256((DIST / f).read_bytes()).hexdigest() for f in PUBLIC_FILES}}
+               "files": {f: hashlib.sha256((DIST / f).read_bytes()).hexdigest() for f in published_files()}}
     (DIST / "build-manifest.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return summary
@@ -369,12 +431,15 @@ def checks() -> list:
         build()
     site = (DIST / "index.html").read_text(encoding="utf-8")
     check(site.lower().count("<!doctype html>") == 1, "one_html_document")
-    check(len(list(DIST.glob("*.html"))) == 1, "single_web_page")
+    check({p.name for p in DIST.glob("*.html")} <= {"index.html", *LEGAL_PAGES}, "only_expected_pages")
     check(f'href="{GUIDE}"' in site, "pdf_download_link")
     check((DIST / GUIDE).read_bytes().startswith(b"%PDF-"), "real_pdf_file")
     check("noindex,nofollow" in site, "no_public_indexation_without_approval")
+    check(all((DIST / p).exists() for p in LEGAL_PAGES) if "mentions-legales.html" in site else True,
+          "legal_links_resolve")
     check('lang="fr-CH"' in site, "french_locale")
-    check('href="#projet"' in site and 'href="#soutenir"' in site, "internal_navigation")
+    check(all(f'href="#{a}"' in site and f'id="{a}"' in site for a in ("projet", "guide", "feuille-de-route", "soutenir")),
+          "internal_navigation")
     check("newsletter" not in site.lower(), "no_newsletter")
     check("s'abonner" not in site.lower(), "no_forced_subscription")
     check("paypal" not in site.lower() and "stripe" not in site.lower(), "no_payment_provider")
@@ -387,6 +452,11 @@ def checks() -> list:
     return failures
 
 
+def published_files() -> tuple:
+    """Fichiers à mettre en ligne : le site, plus les pages légales si elles ont été générées."""
+    return PUBLIC_FILES + tuple(p for p in LEGAL_PAGES if (DIST / p).exists())
+
+
 def package() -> Path:
     build()
     issues = checks()
@@ -395,7 +465,7 @@ def package() -> Path:
     RELEASE.mkdir(exist_ok=True)
     path = RELEASE / "CELESTBIP_SITE_PREVIEW_NON_PUBLIE.zip"
     with ZipFile(path, "w", ZIP_DEFLATED) as z:
-        for name in PUBLIC_FILES:
+        for name in published_files():
             z.write(DIST / name, name)
         z.write(DIST / "build-manifest.json", "build-manifest.json")
     return path
