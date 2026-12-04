@@ -48,6 +48,13 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(cb.checks(), [])
         page = (cb.DIST / "mentions-legales.html").read_text(encoding="utf-8")
         self.assertIn("A &lt;b&gt;&amp;Co", page)
+        self.assertIn("Lausanne (VD)", page)
+
+    def test_optional_street_address(self):
+        cb.LEGAL_FILE.write_text(json.dumps({"name": "N", "address": "Rue 1, 1000 Lausanne", "city": "Lausanne",
+                                             "canton": "VD", "email": "contact@example.org"}), encoding="utf-8")
+        cb.build()
+        self.assertIn("Rue 1, 1000 Lausanne (VD)", (cb.DIST / "mentions-legales.html").read_text(encoding="utf-8"))
         self.assertIn("confidentialite.html", (cb.DIST / "index.html").read_text(encoding="utf-8"))
 
     def test_incomplete_legal_info_is_rejected(self):

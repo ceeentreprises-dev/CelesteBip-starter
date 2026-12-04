@@ -345,12 +345,14 @@ def load_legal():
     info = {k: str(c.get(k, "")).strip() for k in ("name", "city", "canton", "email")}
     if not all(info.values()) or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", info["email"]):
         raise ValueError("legal-info.json : name, city, canton et email valides requis")
+    info["address"] = str(c.get("address", "")).strip()  # facultatif : rue et NPA
     return info
 
 
 def legal_pages(info) -> dict:
     """Modèles de mentions légales et de confidentialité (nLPD suisse). Pas un avis juridique."""
     name, city, canton, email = (escape(info[k]) for k in ("name", "city", "canton", "email"))
+    where = escape(info.get("address") or city)
     head = ('<!doctype html>\n<html lang="fr-CH"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex,nofollow"><title>{t} | CelestBIP</title>'
@@ -358,7 +360,7 @@ def legal_pages(info) -> dict:
             '<p><a href="index.html">← Retour à l\'accueil</a></p><h1 style="font-size:2.2rem">{t}</h1>')
     tail = '</main></body></html>'
     mentions = head.format(t="Mentions légales") + (
-        f'<p><strong>Éditeur :</strong> {name}, {city} ({canton}), Suisse.</p>'
+        f'<p><strong>Éditeur :</strong> {name}, {where} ({canton}), Suisse.</p>'
         f'<p><strong>Contact :</strong> <a href="mailto:{email}">{email}</a></p>'
         '<p>CelestBIP est un projet indépendant. Ce site n\'est pas une association reconnue d\'utilité publique '
         'et ne constitue pas une offre d\'investissement. Les contenus sont fournis à titre informatif, '
@@ -366,7 +368,7 @@ def legal_pages(info) -> dict:
         '<p>Le code du générateur est publié sous licence MIT. Les contenus éditoriaux restent la propriété de leur éditeur.</p>'
     ) + tail
     privacy = head.format(t="Confidentialité") + (
-        f'<p><strong>Responsable :</strong> {name}, {city} ({canton}) · <a href="mailto:{email}">{email}</a></p>'
+        f'<p><strong>Responsable :</strong> {name}, {where} ({canton}) · <a href="mailto:{email}">{email}</a></p>'
         '<p>Ce site ne contient ni cookie, ni formulaire, ni outil de mesure d\'audience, ni contenu chargé depuis un service tiers. '
         'Nous ne collectons aucune donnée personnelle de manière active.</p>'
         '<p>Comme tout serveur web, l\'hébergeur du site peut enregistrer temporairement l\'adresse IP et l\'heure de la visite '
