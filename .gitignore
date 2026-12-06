@@ -2,3 +2,19 @@ dist/
 release/
 support-approved.json
 __pycache__/
+
+# --- Protection contre les fuites de secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+secrets/
+.claude/settings.local.json
