@@ -4,11 +4,11 @@ Les éléments ci-dessous sont des intentions, pas des promesses de date. Chaque
 
 ## Étape 1 : fondations (fait)
 - [x] Générateur d'une page + un PDF, sans dépendance obligatoire
-- [x] Contrôles automatiques (17) et tests unitaires
+- [x] Contrôles automatiques (22) et tests unitaires
 - [x] Soutien désactivé par défaut, protégé par trois validations locales
 
 ## Étape 2 : qualité
-- [ ] Version anglaise du texte de la page et du guide
+- [x] Version anglaise du texte de la page et du guide (`dist/en/`)
 - [ ] Vérification d'accessibilité (contrastes, lecteurs d'écran)
 - [ ] Exemples de personnalisation (nom, couleurs, textes) via un fichier de configuration
 

@@ -28,7 +28,9 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 RELEASE = ROOT / "release"
 GUIDE = "installer-celestbip-soi-meme.pdf"
+GUIDE_EN = "install-celestbip-yourself.pdf"
 PUBLIC_FILES = ("index.html", "style.css", "hero.svg", GUIDE, "robots.txt")
+EN_FILES = ("en/index.html", "en/" + GUIDE_EN)  # version anglaise (portée internationale)
 CONFIG_FILE = ROOT / "support-approved.json"
 
 BRAND = "CelestBIP"
@@ -108,10 +110,11 @@ HTML_TEMPLATE = '''<!doctype html>
 <meta name="description" content="CelestBIP : une initiative indépendante pour comprendre l'intelligence artificielle, partager des connaissances et favoriser les projets utiles.">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>CelestBIP | Humain × IA</title>
+<link rel="alternate" hreflang="fr" href="./"><link rel="alternate" hreflang="en" href="en/">
 <link rel="stylesheet" href="style.css"></head>
 <body><a class="skip" href="#contenu">Aller au contenu</a>
 <header><div class="wrap nav"><a href="#accueil" class="logo" aria-label="CelestBIP accueil">Celest<span>BIP</span></a>
-<nav aria-label="Navigation principale"><a href="#projet">Le projet</a><a href="#guide">PDF gratuit</a><a href="#soutenir">Soutenir</a></nav></div></header>
+<nav aria-label="Navigation principale"><a href="#projet">Le projet</a><a href="#guide">PDF gratuit</a><a href="#soutenir">Soutenir</a><a href="en/" hreflang="en" lang="en">EN</a></nav></div></header>
 <main id="contenu"><section id="accueil" class="hero"><img class="hero-art" src="hero.svg" alt="" aria-hidden="true">
 <div class="wrap hero-content"><p class="eyebrow">Projet indépendant · Humain × IA</p>
 <h1>L'humain d'abord.<br><span class="shine">L'IA pour apprendre et créer.</span></h1>
@@ -133,6 +136,39 @@ HTML_TEMPLATE = '''<!doctype html>
 <p class="disclosure">Les fonds éventuels serviront à la préparation, au travail humain nécessaire, au fonctionnement et aux développements du projet. Un budget détaillé sera présenté avant toute collecte. Aucun résultat ni remboursement n'est promis.</p>
 </div></div></section></main>
 <footer><div class="wrap foot"><div><strong>CelestBIP</strong> · Idées · Outils · Avenir</div><div>Projet indépendant en préparation · Aucune collecte activée sur cette page à ce jour.</div></div></footer>
+</body></html>'''
+
+HTML_TEMPLATE_EN = '''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CelestBIP: an independent initiative to understand artificial intelligence, share knowledge and support useful projects.">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CelestBIP | Human × AI</title>
+<link rel="alternate" hreflang="fr" href="../"><link rel="alternate" hreflang="en" href="./">
+<link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap nav"><a href="#home" class="logo" aria-label="CelestBIP home">Celest<span>BIP</span></a>
+<nav aria-label="Main navigation"><a href="#project">The project</a><a href="#guide">Free PDF</a><a href="#support">Support</a><a href="../" hreflang="fr" lang="fr">FR</a></nav></div></header>
+<main id="content"><section id="home" class="hero"><img class="hero-art" src="../hero.svg" alt="" aria-hidden="true">
+<div class="wrap hero-content"><p class="eyebrow">Independent project · Human × AI</p>
+<h1>People first.<br><span class="shine">AI to learn and create.</span></h1>
+<p class="lead">CelestBIP explores a simple idea: make the knowledge and possibilities of AI easier to understand, to try and to share.</p>
+<div class="actions"><a class="button" href="#project">Discover the project</a><a class="button secondary" href="install-celestbip-yourself.pdf" download>Download the PDF guide</a></div></div></section>
+<section id="project"><div class="wrap"><p class="eyebrow">An initiative in progress</p><h2>Today's ideas for a more human tomorrow.</h2>
+<p class="section-intro">We want to experiment on a small scale, explain things simply and share what works. No promise of a revolution: move forward, learn and show the results.</p>
+<div class="grid"><article class="card"><span class="num">01</span><h3>Understand</h3><p>Discover what artificial intelligence can do, and know its limits.</p></article>
+<article class="card"><span class="num">02</span><h3>Try</h3><p>Learn with small, accessible examples, no technical skills required.</p></article>
+<article class="card"><span class="num">03</span><h3>Share</h3><p>Make useful knowledge available to as many people as possible, for free.</p></article></div></div></section>
+<section id="guide" class="banded"><div class="wrap two"><div><p class="eyebrow">Start freely</p><h2>A PDF to try CelestBIP yourself</h2>
+<p>The guide offers a simple method to set up a learning assistant inspired by CelestBIP in the AI service of your choice.</p>
+<p class="muted">It does not claim to install a superintelligence or provide a proprietary app. It explains how to start, check the answers and protect your data.</p>
+<a class="button" href="install-celestbip-yourself.pdf" download>Download the free PDF</a></div>
+<aside class="note">Free access. No sign-up. No required subscription. The guide and this page remain available at any time, as long as the site is hosted.</aside></div></section>
+<section id="support"><div class="wrap"><div class="support"><p class="eyebrow">Voluntary support</p><h2>Free support, for an idea useful to all.</h2>
+<p>If CelestBIP speaks to you, you will be able to support its development. The project aims at collective usefulness, with no private benefit reserved for contributors. It is neither a registered charity nor an investment offer.</p>
+{{SUPPORT_BLOCK}}
+<p class="disclosure">Any funds will go to preparation, the necessary human work, operations and development of the project. A detailed budget will be published before any fundraising. No result and no refund are promised.</p>
+</div></div></section></main>
+<footer><div class="wrap foot"><div><strong>CelestBIP</strong> · Ideas · Tools · Future</div><div>Independent project in progress · No fundraising active on this page to date.</div></div></footer>
 </body></html>'''
 
 GUIDE_SECTIONS = [
@@ -160,6 +196,42 @@ GUIDE_SECTIONS = [
         "Un éventuel soutien à CelestBIP est entièrement volontaire, sans contrepartie ni rendement.",
     ]),
 ]
+GUIDE_SECTIONS_EN = [
+    ("INTRODUCTION", [
+        "CelestBIP is a human approach to exploring, learning and sharing around artificial intelligence.",
+        "This free guide explains how to create a personal setup inspired by CelestBIP in an existing AI assistant. It does not download an app and does not install any superintelligence.",
+    ]),
+    ("1. CHOOSE AN AI SERVICE", [
+        "Pick an AI service you already use, on a computer or phone. Features, possible costs and privacy settings depend on the provider.",
+        "You can start in a new conversation, without installing any extra software.",
+    ]),
+    ("2. PASTE THESE INSTRUCTIONS", [
+        "Copy the text on the next page into the custom instructions, if your service allows it, or into the first message of a conversation.",
+    ]),
+    ("3. MAKE A FIRST TRY", [
+        "Example: Explain what generative AI is in five sentences, then give me a simple example and one important limit.",
+        "Another example: Help me learn a new topic by asking me three progressive questions.",
+    ]),
+    ("4. STAY IN CONTROL", [
+        "Do not share passwords, API keys, bank details or confidential information. Check important information against reliable sources.",
+        "The assistant can be wrong. It makes no legal, medical or financial decision for you.",
+    ]),
+    ("5. FREEDOM AND SUPPORT", [
+        "You can use this approach without paying CelestBIP, without a CelestBIP account and without leaving your e-mail address.",
+        "Any support for CelestBIP is entirely voluntary, with no reward or return.",
+    ]),
+]
+STARTER_PROMPT_EN = """You are my learning companion inspired by CelestBIP.
+Your mission is to help me understand, test and share useful knowledge about artificial intelligence.
+Start by asking me what I would like to learn.
+Explain simply, without unnecessary jargon, with concrete examples and short steps.
+Separate verifiable facts, assumptions and uncertainties.
+State your limits. Never claim to have done an action you did not do.
+Do not ask me for secrets, bank credentials or private data.
+When the topic matters, suggest a way to check the information.
+Prefer free tools and do not commit to any spending or outside action without my consent.
+Remind me that I always stay in control of my decisions."""
+
 STARTER_PROMPT = """Tu es mon compagnon pédagogique inspiré de CelestBIP.
 Ta mission est de m'aider à comprendre, tester et partager des connaissances utiles autour de l'intelligence artificielle.
 Commence par me demander ce que j'aimerais apprendre.
@@ -172,7 +244,30 @@ Privilégie les outils gratuits et n'engage aucune dépense ou action externe sa
 Rappelle-moi que je garde toujours le contrôle de mes décisions."""
 
 
-def _pdf_with_reportlab(destination: Path) -> None:
+PDF_TEXT = {
+    "fr": dict(sections=GUIDE_SECTIONS, prompt=STARTER_PROMPT,
+               doc_title="Installer CelestBIP soi-même - guide gratuit", author="CelestBIP (projet en préparation)",
+               footer="CelestBIP - Guide gratuit - Version 1.0", page="Page",
+               subtitle="Comment démarrer soi-même - Guide gratuit",
+               tagline="Une approche simple, indépendante et volontaire de la découverte de l'IA.",
+               copy_title="LES INSTRUCTIONS À COPIER",
+               copy_intro="Copiez ce texte dans votre assistant IA, puis commencez votre conversation.",
+               tries_title="PREMIERS ESSAIS ET PRÉCAUTIONS",
+               closing="Pas d'inscription CelestBIP. Pas de paiement obligatoire. Pas de collecte active dans ce guide."),
+    "en": dict(sections=GUIDE_SECTIONS_EN, prompt=STARTER_PROMPT_EN,
+               doc_title="Install CelestBIP yourself - free guide", author="CelestBIP (project in progress)",
+               footer="CelestBIP - Free guide - Version 1.0", page="Page",
+               subtitle="How to get started yourself - Free guide",
+               tagline="A simple, independent and voluntary approach to discovering AI.",
+               copy_title="THE INSTRUCTIONS TO COPY",
+               copy_intro="Copy this text into your AI assistant, then start your conversation.",
+               tries_title="FIRST TRIES AND PRECAUTIONS",
+               closing="No CelestBIP sign-up. No required payment. No active fundraising in this guide."),
+}
+
+
+def _pdf_with_reportlab(destination: Path, lang: str = "fr") -> None:
+    tx = PDF_TEXT[lang]
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle
@@ -202,40 +297,56 @@ def _pdf_with_reportlab(destination: Path) -> None:
         canvas.line(46, 47, 549, 47)
         canvas.setFont("Helvetica", 8)
         canvas.setFillColor(colors.HexColor("#537184"))
-        canvas.drawString(46, 34, "CelestBIP - Guide gratuit - Version 1.0")
-        canvas.drawRightString(549, 34, f"Page {doc.page}")
+        canvas.drawString(46, 34, tx["footer"])
+        canvas.drawRightString(549, 34, f"{tx['page']} {doc.page}")
         canvas.restoreState()
 
     doc = SimpleDocTemplate(str(destination), pagesize=A4, leftMargin=47, rightMargin=47,
                             topMargin=55, bottomMargin=62,
-                            title="Installer CelestBIP soi-même - guide gratuit",
-                            author="CelestBIP (projet en préparation)")
+                            title=tx["doc_title"], author=tx["author"])
     story = [Paragraph("CELESTBIP", title),
-             Paragraph("Comment démarrer soi-même - Guide gratuit", h),
-             Paragraph("Une approche simple, indépendante et volontaire de la découverte de l'IA.", tag)]
-    for head, paras in GUIDE_SECTIONS[:3]:
+             Paragraph(escape(tx["subtitle"]), h),
+             Paragraph(escape(tx["tagline"]), tag)]
+    for head, paras in tx["sections"][:3]:
         story.append(Paragraph(escape(head), h))
         for t in paras:
             story.append(Paragraph(escape(t), normal))
     story.append(PageBreak())
-    story.append(Paragraph("LES INSTRUCTIONS À COPIER", title))
-    story.append(Paragraph("Copiez ce texte dans votre assistant IA, puis commencez votre conversation.", normal))
-    for ln in STARTER_PROMPT.splitlines():
+    story.append(Paragraph(escape(tx["copy_title"]), title))
+    story.append(Paragraph(escape(tx["copy_intro"]), normal))
+    for ln in tx["prompt"].splitlines():
         story.append(Paragraph(escape(ln), mono))
     story.append(PageBreak())
-    story.append(Paragraph("PREMIERS ESSAIS ET PRÉCAUTIONS", title))
-    for head, paras in GUIDE_SECTIONS[3:]:
+    story.append(Paragraph(escape(tx["tries_title"]), title))
+    for head, paras in tx["sections"][3:]:
         story.append(Paragraph(escape(head), h))
         for t in paras:
             story.append(Paragraph(escape(t), normal))
     story.append(Spacer(1, 19))
-    story.append(Paragraph("Pas d'inscription CelestBIP. Pas de paiement obligatoire. Pas de collecte active dans ce guide.", tag))
+    story.append(Paragraph(escape(tx["closing"]), tag))
     doc.build(story, onFirstPage=foot, onLaterPages=foot)
 
 
-def _pdf_without_dependency(destination: Path) -> None:
+FALLBACK_EN = (
+    ["CelestBIP - How to get started yourself", "Free guide - Version 1.0", "",
+     "CelestBIP offers a simple method to explore AI.",
+     "This guide sets up an existing assistant, not a superintelligence.", "",
+     "1. Choose an AI service you know.", "2. Open a new conversation.",
+     "3. Copy the text given on the next page.", "4. Try it with a simple question.", "",
+     "Use free tools whenever possible.", "Do not share any secret or sensitive personal data."],
+    ["INSTRUCTIONS TO COPY INTO YOUR AI ASSISTANT", ""],
+    ["FIRST TRIES", "", "Ask: Explain generative AI to me in five sentences.",
+     "Ask: Guide me to learn a new topic.", "",
+     "Keep a critical mind. Check important information.",
+     "The assistant can be wrong and does not replace a professional.", "",
+     "CelestBIP is an independent project in progress.",
+     "Free access, no CelestBIP account required, no donation required."],
+)
+
+
+def _pdf_without_dependency(destination: Path, lang: str = "fr") -> None:
     """Fallback PDF 3 pages, bibliothèque standard, Helvetica/WinAnsi; texte sélectionnable."""
-    page1 = ["CelestBIP - Comment demarrer soi-meme", "Guide gratuit - Version de travail", "",
+    page1 = ["CelestBIP - Comment demarrer soi-meme", "Guide gratuit - Version 1.0", "",
              "CelestBIP propose une methode simple pour explorer l'IA.",
              "Ce guide configure un assistant existant, pas une superintelligence.", "",
              "1. Choisissez un service d'IA que vous connaissez.",
@@ -245,7 +356,10 @@ def _pdf_without_dependency(destination: Path) -> None:
              "Utilisez des outils gratuits lorsque c'est possible.",
              "Ne confiez aucun secret ni aucune donnee personnelle sensible."]
     page2 = ["INSTRUCTIONS A COPIER DANS VOTRE ASSISTANT IA", ""]
-    for ln in STARTER_PROMPT.splitlines():
+    prompt = STARTER_PROMPT
+    if lang == "en":
+        page1, page2, prompt = list(FALLBACK_EN[0]), list(FALLBACK_EN[1]), STARTER_PROMPT_EN
+    for ln in prompt.splitlines():
         page2.extend(textwrap.wrap(ln, width=81, break_long_words=False) or [""])
     page3 = ["PREMIERS ESSAIS", "",
              "Demandez : Explique-moi une IA generative en cinq phrases.",
@@ -254,6 +368,8 @@ def _pdf_without_dependency(destination: Path) -> None:
              "L'assistant peut se tromper et ne remplace pas un professionnel.", "",
              "CelestBIP est un projet independant en preparation.",
              "Acces libre, aucun compte CelestBIP requis, aucun don obligatoire."]
+    if lang == "en":
+        page3 = list(FALLBACK_EN[2])
     pages = [page1, page2, page3]
     objs = []
 
@@ -290,12 +406,12 @@ def _pdf_without_dependency(destination: Path) -> None:
     destination.write_bytes(out)
 
 
-def make_pdf(destination: Path) -> str:
+def make_pdf(destination: Path, lang: str = "fr") -> str:
     try:
-        _pdf_with_reportlab(destination)
+        _pdf_with_reportlab(destination, lang)
         return "reportlab"
     except ImportError:
-        _pdf_without_dependency(destination)
+        _pdf_without_dependency(destination, lang)
         return "standard-library"
 
 
@@ -325,7 +441,14 @@ def load_approved_support():
     return {"iban": re.sub(r"\s+", "", c["iban"]).upper(), "beneficiary": beneficiary}
 
 
-def support_html(bank) -> str:
+def support_html(bank, lang: str = "fr") -> str:
+    if lang == "en":
+        if bank is None:
+            return ('<div class="note"><strong>Contributions not open yet.</strong> Bank details and the '
+                    'legal framework will be checked before any support is enabled. No payment is requested today.</div>')
+        return (f'<div class="note"><strong>Voluntary bank transfer (Switzerland)</strong>'
+                f'<p>IBAN: <code>{escape(bank["iban"])}</code><br>Beneficiary: {escape(bank["beneficiary"])}</p>'
+                '<p>No return, share or benefit in exchange.</p></div>')
     if bank is None:
         return ('<div class="note"><strong>Contributions non ouvertes pour le moment.</strong> '
                 'Les informations bancaires et le cadre légal seront vérifiés avant d\'activer un '
@@ -346,13 +469,21 @@ def build() -> dict:
         html = html.replace("Aucune collecte activée sur cette page à ce jour.",
                             "Coordonnées de soutien volontaire affichées après validation.")
     (DIST / "index.html").write_text(html, encoding="utf-8")
+    (DIST / "en").mkdir(exist_ok=True)
+    html_en = HTML_TEMPLATE_EN.replace("{{SUPPORT_BLOCK}}", support_html(support, "en"))
+    if support:
+        html_en = html_en.replace("No fundraising active on this page to date.",
+                                  "Voluntary support details shown after approval.")
+    (DIST / "en" / "index.html").write_text(html_en, encoding="utf-8")
+    make_pdf(DIST / "en" / GUIDE_EN, "en")
     (DIST / "style.css").write_text(CSS, encoding="utf-8")
     (DIST / "hero.svg").write_text(HERO_SVG, encoding="utf-8")
     (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     pdf_engine = make_pdf(DIST / GUIDE)
     summary = {"brand": BRAND, "pages_web": 1, "pdf": GUIDE, "payments_active": bool(support),
                "public_release_approved": False, "pdf_engine": pdf_engine,
-               "files": {f: hashlib.sha256((DIST / f).read_bytes()).hexdigest() for f in PUBLIC_FILES}}
+               "languages": ["fr", "en"],
+               "files": {f: hashlib.sha256((DIST / f).read_bytes()).hexdigest() for f in PUBLIC_FILES + EN_FILES}}
     (DIST / "build-manifest.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return summary
@@ -365,7 +496,7 @@ def checks() -> list:
         if not ok:
             failures.append(name)
 
-    if not all((DIST / f).exists() for f in PUBLIC_FILES):
+    if not all((DIST / f).exists() for f in PUBLIC_FILES + EN_FILES):
         build()
     site = (DIST / "index.html").read_text(encoding="utf-8")
     check(site.lower().count("<!doctype html>") == 1, "one_html_document")
@@ -384,6 +515,12 @@ def checks() -> list:
     check("noindex" in robots.lower() or "Disallow" in robots, "robots_gated")
     for f in PUBLIC_FILES:
         check((DIST / f).stat().st_size > (10 if f == "robots.txt" else 80), f"nonempty_{f}")
+    # Version anglaise
+    en = (DIST / "en" / "index.html").read_text(encoding="utf-8")
+    check('lang="en"' in en and "noindex,nofollow" in en, "english_page_gated")
+    check(f'href="{GUIDE_EN}"' in en and (DIST / "en" / GUIDE_EN).read_bytes().startswith(b"%PDF-"), "english_pdf")
+    check('hreflang="en"' in site and 'hreflang="fr"' in en, "language_links")
+    check("paypal" not in en.lower() and "stripe" not in en.lower(), "english_no_payment_provider")
     return failures
 
 
@@ -395,7 +532,7 @@ def package() -> Path:
     RELEASE.mkdir(exist_ok=True)
     path = RELEASE / "CELESTBIP_SITE_PREVIEW_NON_PUBLIE.zip"
     with ZipFile(path, "w", ZIP_DEFLATED) as z:
-        for name in PUBLIC_FILES:
+        for name in PUBLIC_FILES + EN_FILES:
             z.write(DIST / name, name)
         z.write(DIST / "build-manifest.json", "build-manifest.json")
     return path

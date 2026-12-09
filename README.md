@@ -9,6 +9,8 @@
 
 ## À quoi ça sert ?
 
+**Bilingue français / anglais** : chaque build produit aussi une version anglaise reliée par `hreflang`.
+
 Vous voulez présenter une idée ou un projet avec **une seule page propre** et **un PDF à offrir**, sans compte, sans hébergement payant, sans outil compliqué ? CelestBIP Starter génère les deux fichiers pour vous, sur votre ordinateur, en quelques secondes.
 
 Le guide PDF inclus explique, en français simple, comment configurer un **assistant d'IA pédagogique** dans le service que vous utilisez déjà, comment vérifier ses réponses et comment protéger vos données.
@@ -24,8 +26,8 @@ python CELESTBIP_MASTER.py serve      # aperçu privé sur http://127.0.0.1:8787
 
 | Commande | Effet |
 |---|---|
-| `build` | Génère `dist/` : `index.html`, `style.css`, `hero.svg`, le guide PDF, `robots.txt` |
-| `test` | Lance 17 contrôles automatiques sur le résultat |
+| `build` | Génère `dist/` : `index.html`, `style.css`, `hero.svg`, le guide PDF, `robots.txt`, et la version anglaise `dist/en/` (page + PDF) |
+| `test` | Lance 22 contrôles automatiques sur le résultat (FR + EN) |
 | `serve` | Aperçu local uniquement (127.0.0.1), jamais exposé sur Internet |
 | `package` | Crée une archive ZIP de prévisualisation (après réussite des tests) |
 | `status` | Affiche l'empreinte SHA-256 de chaque fichier généré |
