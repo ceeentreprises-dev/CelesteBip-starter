@@ -1,6 +1,6 @@
 # LEST 404 — The paperless paperweight / Le presse-papier numérique
 
-An imaginary office accessory, a real creative exercise. This free starter is published by Céleste BIP. Download `index.html` and open it in your browser to generate a short satirical product pitch offline in French or English. No API, tracking, login or installation.
+An imaginary office accessory, a real creative exercise. This free starter is published by David Pittet / Céleste BIP. Download `index.html` and open it in your browser to generate a short satirical product pitch offline in French or English. No API, tracking, login or installation.
 
 ## Five free sample campaign hooks
 
@@ -23,3 +23,12 @@ Exercise: pick an everyday inconvenience and invent an accessory that solves it 
 The free starter code is offered under MIT (see LICENSE). The paid campaign files are separate and are not included. The name LEST 404 is a fictional product name, without a registration claim. There is no physical product, certification, actual performance claim or investment opportunity.
 
 Editorial inquiries: use the creator's Gumroad shop profile. Please identify satire, link the official offer, and do not present invented reviews as endorsements.
+
+## Official free demo and seasonal guide
+
+- [Live generator](https://lest-404-satire-starter.djppittet.chatgpt.site/)
+- [Christmas gift guide](https://lest-404-satire-starter.djppittet.chatgpt.site/christmas-gift.html)
+- [Guide cadeau de Noël](https://lest-404-satire-starter.djppittet.chatgpt.site/cadeau-noel.html)
+- [Rights and licences](https://lest-404-satire-starter.djppittet.chatgpt.site/rights.html)
+
+Code: MIT; paid products and third-party materials are separate. No registration or exclusivity is asserted.
