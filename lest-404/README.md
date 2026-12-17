@@ -32,3 +32,11 @@ Editorial inquiries: use the creator's Gumroad shop profile. Please identify sat
 - [Rights and licences](https://lest-404-satire-starter.djppittet.chatgpt.site/rights.html)
 
 Code: MIT; paid products and third-party materials are separate. No registration or exclusivity is asserted.
+
+## Explore Céleste BIP / Découvrir Céleste BIP
+
+- [Free bilingual mini-pack / Mini-pack bilingue gratuit](https://laracail.gumroad.com/l/lfjbmf?utm_source=github&utm_medium=organic&utm_campaign=lest404_crosslinks)
+- [All digital products / Boutique numérique complète](https://laracail.gumroad.com?utm_source=github&utm_medium=organic&utm_campaign=lest404_crosslinks)
+- [FR↔EN Studio — localisation de contenus](https://fr-en-studio.djppittet.chatgpt.site/)
+
+Product Hunt launch: scheduled for 22 December 2026. The generator is available now. A link to the public launch page will be added when it is verified live; no votes are requested.
