@@ -1,5 +1,9 @@
 # LEST 404 — The paperless paperweight / Le presse-papier numérique
 
+[Try the interactive demo · Essayer la démo](https://lest-404-satire-starter.djppittet.chatgpt.site/demo) · [MP4 · 20 s](https://lest-404-satire-starter.djppittet.chatgpt.site/demo.mp4)
+
+[![LEST 404 — English and French examples of fictional office products](https://lest-404-satire-starter.djppittet.chatgpt.site/demo.gif)](https://lest-404-satire-starter.djppittet.chatgpt.site/demo)
+
 An imaginary office accessory, a real creative exercise. This free starter is published by David Pittet / Céleste BIP. Download `index.html` and open it in your browser to generate a short satirical product pitch offline in French or English. No API, tracking, login or installation.
 
 ## Five free sample campaign hooks
@@ -27,9 +31,9 @@ Editorial inquiries: use the creator's Gumroad shop profile. Please identify sat
 ## Official free demo and seasonal guide
 
 - [Live generator](https://lest-404-satire-starter.djppittet.chatgpt.site/)
-- [Christmas gift guide](https://lest-404-satire-starter.djppittet.chatgpt.site/christmas-gift.html)
-- [Guide cadeau de Noël](https://lest-404-satire-starter.djppittet.chatgpt.site/cadeau-noel.html)
-- [Rights and licences](https://lest-404-satire-starter.djppittet.chatgpt.site/rights.html)
+- [Christmas gift guide](https://lest-404-satire-starter.djppittet.chatgpt.site/christmas-gift)
+- [Guide cadeau de Noël](https://lest-404-satire-starter.djppittet.chatgpt.site/cadeau-noel)
+- [Rights and licences](https://lest-404-satire-starter.djppittet.chatgpt.site/rights)
 
 Code: MIT; paid products and third-party materials are separate. No registration or exclusivity is asserted.
 
