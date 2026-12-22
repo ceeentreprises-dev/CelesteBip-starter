@@ -63,7 +63,7 @@ LICENSE                  MIT
 
 - [**Carpe Rush**](carpe-rush/) : jeu d'arcade HTML5 pour mobile (carpe, or, bombes, combos, boutique, succès). Code sous licence MIT.
 
-## Contribuer
+- [**DJ PP Mouth FX**](showcase/djpp-mouth-fx/README.md) : vitrine du studio audio privé et des packs de sons. Projet distinct, propriétaire ; aucun code ni son privé publié ici.\n\n## Contribuer
 
 Les suggestions, corrections de texte et améliorations d'accessibilité sont les bienvenues. Voir [CONTRIBUTING.md](CONTRIBUTING.md) et la [feuille de route](docs/ROADMAP.md).
 
