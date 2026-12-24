@@ -11,3 +11,10 @@ test("sous-titres : quatre langues, dans l'ordre, sans chevauchement", () => {
     for (const [, a, b, c, e, f, g] of v.matchAll(/00:(\d\d):(\d\d\.\d{3}) --> 00:(\d\d):(\d\d\.\d{3})/g)) { const x = a * 60 + +b, y = c * 60 + +e; assert.ok(x >= last && y > x, `${l} ${a}:${b}`); last = y; k++; } n.add(k); }
   assert.equal(n.size, 1);
 });
+
+test("le plan du site annonce le film et la clé IndexNow est à la racine", () => {
+  const C = JSON.parse(readFileSync(new URL("../tools/site.config.json", import.meta.url), "utf8")), s = readFileSync(new URL("../site/sitemap.xml", import.meta.url), "utf8");
+  assert.equal((s.match(/<video:video>/g) || []).length, 2); assert.match(s, /<video:duration>187<\/video:duration>/);
+  for (const f of C.film.files) assert.ok(s.includes(`${C.base}film/${f}`), f);
+  assert.equal(readFileSync(new URL(`../site/${C.indexnow}.txt`, import.meta.url), "utf8"), C.indexnow);
+});

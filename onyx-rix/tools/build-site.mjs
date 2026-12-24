@@ -70,7 +70,10 @@ ${L.map(l => { const [h, a, h2, li, h3, p] = P[l]; return `<section id="${l}" la
 </main></body></html>
 `);
 writeFileSync(R + "site/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
-writeFileSync(R + "site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${L.map(l => `<url><loc>${BASE}${T[l].dir}</loc>${L.map(k => `<xhtml:link rel="alternate" hreflang="${k}" href="${BASE}${T[k].dir}"/>`).join("")}</url>`).join("\n")}\n<url><loc>${BASE}app/</loc></url>\n</urlset>\n`);
+// le film est annoncé aux moteurs sur les pages française et anglaise
+const x = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;"), vid = l => { const f = (C.film.files || []).find(n => n.endsWith(`-${l}.mp4`)); return f ? `<video:video><video:thumbnail_loc>${BASE}img/film.jpg</video:thumbnail_loc><video:title>Onyx Rix</video:title><video:description>${x(T[l].filmP)}</video:description><video:content_loc>${BASE}film/${f}</video:content_loc><video:duration>${C.film.duration.match(/\d+/g).reduce((a, b) => a * 60 + +b, 0)}</video:duration><video:publication_date>${C.film.date}</video:publication_date></video:video>` : ""; };
+if (C.indexnow) writeFileSync(`${R}site/${C.indexnow}.txt`, C.indexnow); // clé publique IndexNow (Bing, Yandex, Seznam)
+writeFileSync(R + "site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${L.map(l => `<url><loc>${BASE}${T[l].dir}</loc>${L.map(k => `<xhtml:link rel="alternate" hreflang="${k}" href="${BASE}${T[k].dir}"/>`).join("")}${vid(l)}</url>`).join("\n")}\n<url><loc>${BASE}app/</loc></url>\n</urlset>\n`);
 writeFileSync(R + "site/llms.txt", `# Onyx Rix\n\n> ${T.en.desc}\n\n- App (free, no account): ${BASE}app/\n- Overview: ${BASE}en/ (also fr, de, it)\n- Privacy: ${BASE}confidentialite.html#en\n\n## What it does\n${Object.values(T.en.p).map(x => `- ${x[1]}: ${x[2]}`).join("\n")}\n\n## What it does not do\n${T.en.truth.map(x => "- " + x).join("\n")}\n`);
 // page introuvable
 writeFileSync(R + "site/404.html", `<!doctype html>
