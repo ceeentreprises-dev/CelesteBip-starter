@@ -4,15 +4,15 @@ const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
 const g = x => Math.exp(-x * x), lerp = (a, b, t) => a + (b - a) * t;
 
 const VS = `attribute vec2 p;attribute vec2 u;uniform vec4 view;varying vec2 uv;void main(){uv=u;gl_Position=vec4(p.x*view.x+view.z,p.y*view.y+view.w,0.,1.);}`;
-const FS = `precision highp float;varying vec2 uv;uniform sampler2D tex,mask,ex,ex2;uniform float kind,mixE,mixE2,dil,lid,gem,flash;uniform vec2 look;uniform vec4 eyeL,eyeR,face;uniform vec3 tint,sil;
+const FS = `precision highp float;varying vec2 uv;uniform sampler2D tex,mask,ex,ex2;uniform float kind,mixE,mixE2,dil,lid,gem,flash;uniform vec2 look;uniform vec4 eyeL,eyeR,face;uniform vec3 tint,sil,irA,irB;
 void main(){
  vec4 c=texture2D(tex,uv);
  if(kind<.5){
   vec2 m=texture2D(mask,uv).rg;vec2 px=uv*vec2(${W}.,${H}.);
   if(m.r>.02){
    vec4 E=px.x<(eyeL.x+eyeR.x)*.5?eyeL:eyeR;vec2 q=(px-E.xy)/E.zw;float v=q.y*.5+.5;
-   vec3 iris=mix(vec3(.80,.50,.15),vec3(1.,.93,.56),smoothstep(.12,.92,v));
-   iris=mix(iris,vec3(.62,.36,.10),smoothstep(.78,1.05,length(q))*.7);
+   vec3 iris=mix(irA,irB,smoothstep(.12,.92,v));
+   iris=mix(iris,irA*.76,smoothstep(.78,1.05,length(q))*.7);
    iris+=vec3(.10,.08,.02)*smoothstep(.05,.0,abs(length((q-vec2(0.,.35))/vec2(.75,.42))-.8));
    iris*=mix(.58,1.,smoothstep(-1.,-.30,q.y));
    vec2 o=q-look*vec2(.34,.24);float pd=length(o/vec2(mix(.15,.60,dil),mix(.80,.84,dil)));
@@ -40,6 +40,7 @@ const GS = `precision highp float;varying vec2 uv;uniform vec3 col;uniform float
 export const FORMS = {
   onyx: { dir: "on", eyeL: [424.9, 320, 32, 25], eyeR: [572.8, 319.5, 31.5, 25.5], gem: [501, 230], tails: [{ file: "on_tail", root: [764, 948], line: [[764, 948], [822, 880], [836, 800], [812, 715], [776, 630], [772, 545], [806, 470], [872, 446], [918, 490], [905, 565]] }] }
 };
+const GOLD = [[.80, .50, .15], [1, .93, .56]];
 export function registerForm(k, v) { FORMS[k] = v; }
 
 const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.decoding = "async"; i.onload = () => ok(i); i.onerror = () => no(new Error("image " + src)); i.src = src; });
@@ -67,9 +68,9 @@ export class Living {
   }
   buf(m) { const gl = this.gl; m.bv = gl.createBuffer(); m.bu = gl.createBuffer(); m.bi = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.bu); gl.bufferData(gl.ARRAY_BUFFER, m.u, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.i, gl.STATIC_DRAW); }
   texture(img) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); if (img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; }
-  async get(name) { if (!this.tex[name]) this.tex[name] = loadImg(this.dir + name + ".webp").then(i => this.texture(i)); return this.tex[name]; }
+  async get(name, src) { if (!this.tex[name]) this.tex[name] = loadImg(src || this.dir + name + ".webp").then(i => this.texture(i)); return this.tex[name]; }
   async form(name) {
-    const F = FORMS[name]; const [b, m, ...ts] = await Promise.all([this.get(F.dir + "_body"), this.get(F.dir + "_mask"), ...F.tails.map(t => this.get(t.file))]);
+    const F = FORMS[name], G = n => F.src ? this.get(F.dir + "/" + n, F.src[n]) : this.get(F.dir + "_" + n); const [b, m, ...ts] = await Promise.all([G("body"), G("mask"), ...F.tails.map(t => F.src ? G("tail") : this.get(t.file))]);
     this.tails = F.tails.map((t, i) => this.tailMesh(t, ts[i])); this.F = F; this.bodyTex = b; this.maskTex = m; this.formName = name; if (this.expr !== "neutral" && F.dir !== this.exDir) { const e = this.expr; this.expr = "neutral"; this.mix = 0; this.express(e); }
   }
   tailMesh(t, tex) {
@@ -82,7 +83,7 @@ export class Living {
   async express(name) {
     if (name === this.expr) return; this.old = this.exTex; this.mixOld = this.mix; this.expr = name; this.mix = 0; this.exDir = this.F.dir;
     if (name === "neutral") { this.exTex = null; return; }
-    try { const t = await this.get("on_" + name); if (this.expr === name) this.exTex = t; } catch { this.expr = "neutral"; this.exTex = null; }
+    try { const F = this.F, t = await (F.src ? this.get(F.dir + "/" + name, F.src[name]) : this.get("on_" + name)); if (this.expr === name) this.exTex = t; } catch { this.expr = "neutral"; this.exTex = null; }
   }
   look(x, y) { this.s.tx = Math.max(-1, Math.min(1, x)); this.s.ty = Math.max(-1, Math.min(1, y)); this.lookAt = performance.now(); }
   hop(v = 1) { this.s.vh = 9 * v; this.s.tail = 1; }
@@ -137,7 +138,7 @@ export class Living {
     const bind = (u, t, l) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, t || this.blank); gl.uniform1i(l, u); };
     gl.uniform1f(P.u.kind, 1); for (const m of this.tails) { bind(0, m.tex, P.u.tex); this.mesh(P, m); }
     const F = this.F; gl.uniform1f(P.u.kind, 0); bind(0, this.bodyTex, P.u.tex); bind(1, this.maskTex, P.u.mask); bind(2, this.exTex, P.u.ex); bind(3, this.old, P.u.ex2);
-    gl.uniform1f(P.u.mixE, this.mix); gl.uniform1f(P.u.mixE2, this.exTex ? 0 : this.mixOld); gl.uniform4fv(P.u.eyeL, F.eyeL); gl.uniform4fv(P.u.eyeR, F.eyeR); gl.uniform4fv(P.u.face, FACE); gl.uniform2f(P.u.look, this.s.x, this.s.y); gl.uniform1f(P.u.dil, this.s.dil); gl.uniform1f(P.u.lid, this.s.lid);
+    gl.uniform1f(P.u.mixE, this.mix); gl.uniform1f(P.u.mixE2, this.exTex ? 0 : this.mixOld); gl.uniform4fv(P.u.eyeL, F.eyeL); gl.uniform3fv(P.u.irA, (F.iris || GOLD)[0]); gl.uniform3fv(P.u.irB, (F.iris || GOLD)[1]); gl.uniform4fv(P.u.eyeR, F.eyeR); gl.uniform4fv(P.u.face, FACE); gl.uniform2f(P.u.look, this.s.x, this.s.y); gl.uniform1f(P.u.dil, this.s.dil); gl.uniform1f(P.u.lid, this.s.lid);
     const gm = this.gemBase * (.6 + .4 * Math.sin(t * 1.8)) + this.gemPulse; gl.uniform1f(P.u.gem, gm); this.mesh(P, this.body);
     // halo de la gemme (additif)
     const G = this.G; gl.useProgram(G); gl.uniform4fv(G.u.view, view); gl.uniform3f(G.u.col, .18, .88, .82); gl.uniform1f(G.u.a, Math.min(1, gm * .8) * (1 - this.flash)); const q = this.quad, r = 105 + 90 * this.gemPulse, x = F.gem[0] + this.s.x * 26, y = F.gem[1] + this.s.y * 18 - this.s.hop * 26 + this.s.sleep * 26; q.v.set([x - r, y - r, x + r, y - r, x - r, y + r, x + r, y + r]); this.mesh(G, q);
