@@ -5,6 +5,10 @@
 - App (free, no account): https://onyx-rix.vercel.app/app/
 - Overview: https://onyx-rix.vercel.app/en/ (also fr, de, it)
 - Privacy: https://onyx-rix.vercel.app/confidentialite.html#en
+- A reminder that calls you: https://onyx-rix.vercel.app/en/reminder-that-calls-you/
+- An alarm clock that talks to you: https://onyx-rix.vercel.app/en/talking-alarm-clock/
+- Your monthly budget in one sentence: https://onyx-rix.vercel.app/en/monthly-budget/
+- Breathe for two minutes: https://onyx-rix.vercel.app/en/two-minute-breathing/
 
 ## What it does
 - He knocks: Tell him “call mum tomorrow at 6 pm”. Tomorrow at 6 pm, two little knocks on the screen.
