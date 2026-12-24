@@ -1,2 +1,7 @@
-// Mesures des dessins de chaque forme (générées par studio/sprites.py)
-export const FORM_DATA = {};
+// Mesures des dessins de chaque forme (positions en pixels sur le dessin 1024 x 1280)
+export const FORM_DATA = {
+  x: { dir: "x", eyeL: [424.3, 321, 32.5, 23], eyeR: [575.6, 322.5, 31, 21.5], gem: [503, 621], tails: [{ file: "x_tail", root: [764, 948], line: [[764, 948], [822, 880], [836, 800], [812, 715], [776, 630], [772, 545], [806, 470], [872, 446], [918, 490], [905, 565]] }] },
+  rix: { dir: "rix", eyeL: [425.4, 320, 32.5, 25], eyeR: [573.5, 320, 31, 25], gem: [503, 621], tails: [
+    { file: "rix_taill", root: [238, 948], pad: 135, dir: -1, phase: 1.3, line: [[238, 948], [190, 900], [164, 830], [170, 760], [196, 690], [222, 620], [212, 560], [172, 520], [150, 440], [180, 360]] },
+    { file: "rix_tailr", root: [764, 948], pad: 135, line: [[764, 948], [812, 900], [838, 830], [832, 760], [806, 690], [780, 620], [790, 560], [830, 520], [852, 440], [822, 360]] }] }
+};

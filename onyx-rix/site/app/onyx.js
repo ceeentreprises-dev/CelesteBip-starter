@@ -82,7 +82,7 @@ export class Living {
   async express(name) {
     if (name === this.expr) return; this.old = this.exTex; this.mixOld = this.mix; this.expr = name; this.mix = 0; this.exDir = this.F.dir;
     if (name === "neutral") { this.exTex = null; return; }
-    try { const t = await this.get(this.F.dir + "_" + name).catch(() => this.get("on_" + name)); if (this.expr === name) this.exTex = t; } catch { this.expr = "neutral"; this.exTex = null; }
+    try { const t = await this.get("on_" + name); if (this.expr === name) this.exTex = t; } catch { this.expr = "neutral"; this.exTex = null; }
   }
   look(x, y) { this.s.tx = Math.max(-1, Math.min(1, x)); this.s.ty = Math.max(-1, Math.min(1, y)); this.lookAt = performance.now(); }
   hop(v = 1) { this.s.vh = 9 * v; this.s.tail = 1; }
