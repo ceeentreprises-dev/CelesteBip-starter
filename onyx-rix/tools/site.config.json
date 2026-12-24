@@ -1,1 +1,16 @@
-{ "base": "https://onyx-rix.vercel.app/", "film": { "fr": "", "en": "", "de": "", "it": "", "date": "2026-12-24", "duration": "PT3M" }, "source": "https://github.com/ceeentreprises-dev/CelesteBip-starter/tree/claude/dreamy-knuth-1neh9h/onyx-rix" }
+{
+ "base": "https://onyx-rix.vercel.app/",
+ "film": {
+  "fr": "",
+  "en": "",
+  "de": "",
+  "it": "",
+  "date": "2026-12-24",
+  "duration": "PT3M7S",
+  "files": [
+   "onyx-rix-fr.mp4",
+   "onyx-rix-en.mp4"
+  ]
+ },
+ "source": "https://github.com/ceeentreprises-dev/CelesteBip-starter/tree/claude/dreamy-knuth-1neh9h/onyx-rix"
+}
