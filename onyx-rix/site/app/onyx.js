@@ -4,7 +4,7 @@ const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
 const g = x => Math.exp(-x * x), lerp = (a, b, t) => a + (b - a) * t;
 
 const VS = `attribute vec2 p;attribute vec2 u;uniform vec4 view;varying vec2 uv;void main(){uv=u;gl_Position=vec4(p.x*view.x+view.z,p.y*view.y+view.w,0.,1.);}`;
-const FS = `precision highp float;varying vec2 uv;uniform sampler2D tex,mask,ex,ex2;uniform float kind,mixE,mixE2,dil,lid,gem,flash;uniform vec2 look;uniform vec4 eyeL,eyeR,face;uniform vec3 tint,sil,irA,irB;
+const FS = `precision highp float;varying vec2 uv;uniform sampler2D tex,mask,ex,ex2;uniform float kind,mixE,mixE2,dil,lid,gem,flash;uniform vec2 look;uniform vec4 eyeL,eyeR,face;uniform vec3 tint,sil,irA,irB,lidC;
 void main(){
  vec4 c=texture2D(tex,uv);
  if(kind<.5){
@@ -21,7 +21,7 @@ void main(){
    col=mix(col,vec3(1.),.75*smoothstep(1.1,.8,length((q-vec2(.30,.40)-look*.10)/vec2(.10,.12))));
    float ly=lid*2.35-1.15-.22*(1.-q.x*q.x)*(1.-lid);
    col=mix(col,vec3(.03,.03,.045),smoothstep(.16,.06,abs(q.y-ly))*step(.02,lid));
-   col=mix(col,vec3(.168,.172,.205),smoothstep(ly+.02,ly-.06,q.y)*step(.02,lid));
+   col=mix(col,lidC,smoothstep(ly+.02,ly-.06,q.y)*step(.02,lid));
    c.rgb=mix(c.rgb,col*c.a,m.r);
   }
   vec2 fu=(uv-face.xy)/face.zw;
@@ -40,7 +40,7 @@ const GS = `precision highp float;varying vec2 uv;uniform vec3 col;uniform float
 export const FORMS = {
   onyx: { dir: "on", eyeL: [424.9, 320, 32, 25], eyeR: [572.8, 319.5, 31.5, 25.5], gem: [501, 230], tails: [{ file: "on_tail", root: [764, 948], line: [[764, 948], [822, 880], [836, 800], [812, 715], [776, 630], [772, 545], [806, 470], [872, 446], [918, 490], [905, 565]] }] }
 };
-const GOLD = [[.80, .50, .15], [1, .93, .56]];
+const GOLD = [[.80, .50, .15], [1, .93, .56]], LID = [.168, .172, .205];
 export function registerForm(k, v) { FORMS[k] = v; }
 
 const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.decoding = "async"; i.onload = () => ok(i); i.onerror = () => no(new Error("image " + src)); i.src = src; });
@@ -138,7 +138,7 @@ export class Living {
     const bind = (u, t, l) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, t || this.blank); gl.uniform1i(l, u); };
     gl.uniform1f(P.u.kind, 1); for (const m of this.tails) { bind(0, m.tex, P.u.tex); this.mesh(P, m); }
     const F = this.F; gl.uniform1f(P.u.kind, 0); bind(0, this.bodyTex, P.u.tex); bind(1, this.maskTex, P.u.mask); bind(2, this.exTex, P.u.ex); bind(3, this.old, P.u.ex2);
-    gl.uniform1f(P.u.mixE, this.mix); gl.uniform1f(P.u.mixE2, this.exTex ? 0 : this.mixOld); gl.uniform4fv(P.u.eyeL, F.eyeL); gl.uniform3fv(P.u.irA, (F.iris || GOLD)[0]); gl.uniform3fv(P.u.irB, (F.iris || GOLD)[1]); gl.uniform4fv(P.u.eyeR, F.eyeR); gl.uniform4fv(P.u.face, FACE); gl.uniform2f(P.u.look, this.s.x, this.s.y); gl.uniform1f(P.u.dil, this.s.dil); gl.uniform1f(P.u.lid, this.s.lid);
+    gl.uniform1f(P.u.mixE, this.mix); gl.uniform1f(P.u.mixE2, this.exTex ? 0 : this.mixOld); gl.uniform4fv(P.u.eyeL, F.eyeL); gl.uniform3fv(P.u.irA, (F.iris || GOLD)[0]); gl.uniform3fv(P.u.irB, (F.iris || GOLD)[1]); gl.uniform3fv(P.u.lidC, F.lid || LID); gl.uniform4fv(P.u.eyeR, F.eyeR); gl.uniform4fv(P.u.face, FACE); gl.uniform2f(P.u.look, this.s.x, this.s.y); gl.uniform1f(P.u.dil, this.s.dil); gl.uniform1f(P.u.lid, this.s.lid);
     const gm = this.gemBase * (.6 + .4 * Math.sin(t * 1.8)) + this.gemPulse; gl.uniform1f(P.u.gem, gm); this.mesh(P, this.body);
     // halo de la gemme (additif)
     const G = this.G; gl.useProgram(G); gl.uniform4fv(G.u.view, view); gl.uniform3f(G.u.col, .18, .88, .82); gl.uniform1f(G.u.a, Math.min(1, gm * .8) * (1 - this.flash)); const q = this.quad, r = 105 + 90 * this.gemPulse, x = F.gem[0] + this.s.x * 26, y = F.gem[1] + this.s.y * 18 - this.s.hop * 26 + this.s.sleep * 26; q.v.set([x - r, y - r, x + r, y - r, x - r, y + r, x + r, y + r]); this.mesh(G, q);
