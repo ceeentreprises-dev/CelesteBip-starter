@@ -58,7 +58,12 @@ const fx = $("#fx");
 function ono(text, x, y, color, box = fx) { const e = h("b", { class: "ono", style: { left: x + "%", top: y + "%", rotate: (Math.random() * 24 - 12) + "deg", color: color || "" } }, text); e.style.setProperty("--n", text.length); box.append(e); setTimeout(() => e.remove(), 800); }
 const ringAt = (x, y, box = fx) => { const e = h("i", { class: "ring", style: { left: x + "%", top: y + "%" } }); box.append(e); setTimeout(() => e.remove(), 650); };
 const TOC = { fr: "TOC !", en: "KNOCK!", de: "KLOPF!", it: "TOC!" };
-function knockFx(n = 2, box = fx) { snd.knock(n); navigator.vibrate?.([60, 120, 60]); if (onyx) { onyx.s.tlean = 1; onyx.pulse(1); setTimeout(() => onyx.s.tlean = 0, n * 330 + 300); } for (let i = 0; i < n; i++) setTimeout(() => { const x = 34 + i * 32 + Math.random() * 6, y = 44 + (i % 2) * 11; const p = h("img", { class: "paw", src: "img/paw.webp", alt: "", style: { left: x + "%", top: y + "%", rotate: (i % 2 ? 14 : -12) + "deg" } }); box.append(p); setTimeout(() => p.remove(), 520); ringAt(x, y, box); ono(TOC[S.lang], x + (i % 2 ? -4 : 6), y - 15, "", box); }, i * 240); }
+function knockFx(n = 2, box = fx) { snd.knock(n); navigator.vibrate?.([60, 120, 60]); if (onyx) { onyx.s.tlean = 1; onyx.pulse(1); setTimeout(() => onyx.s.tlean = 0, n * 330 + 300); }
+  /* les pattes tapent sous le visage, le mot s'écrit au-dessus (ou à côté, téléphone couché) : ses yeux restent toujours visibles */
+  const B = box.getBoundingClientRect(), C = document.querySelector("#onyx")?.getBoundingClientRect(), R = C?.height > 60 && !box.closest(".ov") ? C : B, X = q => (R.left - B.left + R.width * q) / B.width * 100, Y = q => (R.top - B.top + R.height * q) / B.height * 100;
+  const w = TOC[S.lang], side = innerHeight <= 540 && innerWidth > innerHeight, fs = side ? Math.min(60, innerHeight * .15) : Math.min(Math.max(46, Math.min(86, innerWidth * .15)), innerWidth * .76 / w.length), H = fs * 1.12 / B.height * 100;
+  for (let i = 0; i < n; i++) setTimeout(() => { const s = i % 2, x = X(s ? .74 : .21) + Math.random() * 3, y = Y(s ? .66 : .58); const p = h("img", { class: "paw", src: "img/paw.webp", alt: "", style: { left: x + "%", top: y + "%", rotate: (s ? 14 : -12) + "deg" } }); box.append(p); setTimeout(() => p.remove(), 520); ringAt(x, y, box);
+    if (side) ono(w, X(.13) - fs * .41 * w.length / B.width * 100 - (s ? 0 : 4), 36 + (s ? 0 : H), "", box); else ono(w, s ? 60 : 40, Math.max(s ? 9 : 9 + H, Y(.005) - s * H), "", box); }, i * 240); }
 
 // ---------- niveaux, formes, compagnons
 const need = l => 15 * (l - 1) * l, level = () => { let l = 1; while (S.xp >= need(l + 1)) l++; return l; };
@@ -153,7 +158,7 @@ async function coinSay(k) { k = COIN[k] || k; if (!S.coins.list.includes(k)) S.c
 const spark = c => { const s = document.createElementNS(svgNS, "svg"); s.setAttribute("viewBox", "0 0 76 30"); s.setAttribute("class", "spark " + (c.v >= 0 ? "up" : "dn")); s.setAttribute("aria-hidden", "true"); if (c.k?.length > 2) { const a = Math.min(...c.k), b = Math.max(...c.k), p = document.createElementNS(svgNS, "path"); p.setAttribute("d", "M" + c.k.map((v, i) => `${(2 + i / (c.k.length - 1) * 72).toFixed(1)} ${(27 - (v - a) / (b - a || 1) * 24).toFixed(1)}`).join("L")); s.append(p); } return s; };
 
 // ---------- panneaux
-let tab = "home", sub = "budget"; const sheet = $("#sheet"), panel = $("#panel"), wide = matchMedia("(min-width:900px)");
+let tab = "home", sub = "budget"; const sheet = $("#sheet"), panel = $("#panel"), wide = matchMedia("(min-width:900px) and (min-height:541px)");
 function tabsBar() { $("#tabs").replaceChildren(...["home", "rem", "money", "screens", "team"].map(k => { const n = k === "rem" ? late().length : 0; return h("button", { type: "button", "aria-current": tab === k ? "page" : null, onclick: () => go(k) }, I(k), n ? h("span", { class: "n" }, n) : "", t(k)); })); }
 function go(k) { if (tab === k && k !== "home" && !wide.matches) k = "home"; tab = k; document.body.dataset.tab = k; const open = k !== "home"; document.body.toggleAttribute("data-open", open); sheet.hidden = !open; panel.scrollTop = 0; quiet(); refresh(); if (k === "money") getCoins(); }
 function refresh() { tabsBar(); drawNotes(); const k = tab === "home" ? "rem" : tab; if (tab !== "home" || wide.matches) { const y = panel.scrollTop; panel.replaceChildren(...PANELS[k]().flat(9).filter(Boolean)); panel.scrollTop = y; } }
