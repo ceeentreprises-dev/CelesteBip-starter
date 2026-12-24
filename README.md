@@ -32,6 +32,13 @@ python CELESTBIP_MASTER.py serve      # aperçu privé sur http://127.0.0.1:8787
 
 Tests unitaires : `python -m unittest discover -s tests -v`
 
+## Publier votre page (facultatif)
+
+Le générateur fonctionne entièrement hors ligne : vous n'avez besoin d'aucun hébergement pour créer ou tester les fichiers. Si vous souhaitez rendre votre page publique, comparez d'abord les solutions statiques gratuites et les conditions de votre hébergeur actuel. Ne prenez une offre payante que si elle répond à un besoin réel (nom de domaine, espace, assistance ou messagerie).
+
+- [Guide Céleste : préparer un lancement numérique](https://celeste-market-global.djppittet.chatgpt.site/journal/launch/).
+- [Infomaniak — hébergement web](https://www.infomaniak.com/goto/fr/hosting.web?utm_term=6b28a709f3cd1) : option facultative à comparer, non nécessaire pour ce dépôt. **Lien affilié** : Céleste peut percevoir une commission sur un achat admissible. Le projet et sa licence MIT restent gratuits et inchangés.
+
 ## Ce qui est garanti
 
 - **Aucun appel réseau.** Le script ne contacte aucun serveur.
