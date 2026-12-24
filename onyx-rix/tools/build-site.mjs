@@ -6,7 +6,7 @@ const R = fileURLToPath(new URL("..", import.meta.url)), C = JSON.parse(readFile
 const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"), nb = s => e(s).replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (h|Uhr|pm|am)\b/g, "$1\u00a0$2").replace(/(\bà|\bniveau|\blevel|\bStufe|\blivello) (\d)/g, "$1\u00a0$2");
 const alt = L.map(l => `<link rel="alternate" hreflang="${l}" href="${BASE}${T[l].dir}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${BASE}en/">`;
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L21 12z"/></svg>';
-const pan = (t, k, img, { o = "", c = "", ono = "", ph = "", alt = "" } = {}) => { const [a, h, p] = t.p[k]; return `<article class="pan${ph ? " ph" : ""}"><div class="cut"><div class="im">${img ? `<img src="${img}" alt="${e(alt)}" loading="lazy" decoding="async"${o ? ` style="--o:${o}"` : ""}>` : ""}</div></div>${ph ? `<div class="phone"><img src="${ph}" alt="" loading="lazy" decoding="async"></div>` : ""}${a ? `<b class="ono ${ono}" aria-hidden="true">${nb(a)}</b>` : ""}<div class="txt ${c}"><h3>${nb(h)}</h3><p>${nb(p)}</p></div></article>`; };
+const pan = (t, k, img, { o = "", c = "", ono = "", ph = "", alt = "" } = {}) => { const [a, h, p] = t.p[k]; return `<article class="pan${ph ? " ph" : ""}"><div class="cut"><div class="im">${img ? `<img src="${img}" alt="${e(alt)}" loading="lazy" decoding="async"${o ? ` style="--o:${o}"` : ""}>` : ""}</div></div>${ph ? `<div class="phone"><img src="${ph}" alt="" loading="lazy" decoding="async"></div>` : ""}${a ? `<b class="ono ${ono}" style="--n:${a.length}" aria-hidden="true">${nb(a)}</b>` : ""}<div class="txt ${c}"><h3>${nb(h)}</h3><p>${nb(p)}</p></div></article>`; };
 const lang = (l, rel, page) => `<ul class="lang" aria-label="Langue / Language">${L.map(k => `<li><a href="${rel}${page ? page + "#" + k : T[k].dir || "./"}" hreflang="${k}" lang="${k}"${k === l ? ' aria-current="true"' : ""} title="${T[k].name}">${k.toUpperCase()}</a></li>`).join("")}</ul>`;
 for (const l of L) {
   const t = T[l], rel = t.dir ? "../" : "./", I = rel + "img/", url = BASE + t.dir, yt = C.film[l] || C.film.en || C.film.fr;
@@ -35,14 +35,14 @@ ${alt}
 <header class="hero" data-toc="${e(l === "en" ? "KNOCK!" : l === "de" ? "KLOPF!" : l === "it" ? "TOC!" : "TOC !")}">
 <picture><source media="(min-width:860px)" srcset="${I}vallee.webp"><img class="sky" src="${rel}app/img/b_night.webp" alt="" fetchpriority="high"></picture>
 <div class="top"><b>Onyx Rix</b>${lang(l, rel)}</div>
-<h1><span>${e(t.h1[0])}</span> <span>${e(t.h1[1])}</span></h1>
+<h1 style="--n:${Math.max(...t.h1.map(x => x.length))}"><span>${e(t.h1[0])}</span> <span>${e(t.h1[1])}</span></h1>
 <div class="cat"><img src="${rel}app/img/form_onyx.webp" alt="Onyx"></div>
 <div class="say"><p>${nb(t.lead)}</p><div><a class="btn" href="${rel}app/">${e(t.cta)}</a><a class="btn k" href="#film">${PLAY}${e(t.film)}</a></div><small>${nb(t.free)}</small></div>
 </header>
 <main id="main">
 <section class="sheet"><h2>${nb(t.does)}</h2>
-<div class="row a">${pan(t, "toc", I + "toc.webp", { alt: "Onyx", o: "50% 40%" })}${pan(t, "call", I + "aube.webp", { ph: I + "app-call.webp", c: "r", ono: "g" })}</div>
-<div class="row b">${pan(t, "day", I + "jour.webp", { ph: I + "app-home.webp" })}${pan(t, "alarm", I + "dong.webp", { alt: "Carillon", c: "r", ono: "v" })}</div>
+<div class="row a">${pan(t, "toc", I + "toc.webp", { alt: "Onyx", o: "37% 40%" })}${pan(t, "call", I + "aube.webp", { ph: I + `app-call-${l}.webp`, c: "r", ono: "g" })}</div>
+<div class="row b">${pan(t, "day", I + "jour.webp", { ph: I + `app-home-${l}.webp` })}${pan(t, "alarm", I + "dong.webp", { alt: "Carillon", c: "r", ono: "v" })}</div>
 <div class="row c">${pan(t, "money", rel + "app/img/k_pactole.webp", { alt: "Pactole" })}${pan(t, "tv", rel + "app/img/k_lucarne.webp", { alt: "Lucarne" })}${pan(t, "spa", rel + "app/img/k_goupil.webp", { alt: "Goupil", c: "r" })}</div>
 <article class="flake"><canvas id="flocon" width="640" height="640" aria-hidden="true"></canvas><div><h3>${nb(t.p.flake[1])}</h3><p>${nb(t.p.flake[2])}</p></div></article>
 </section>
@@ -71,4 +71,4 @@ ${L.map(l => { const [h, a, h2, li, h3, p] = P[l]; return `<section id="${l}" la
 writeFileSync(R + "site/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
 writeFileSync(R + "site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${L.map(l => `<url><loc>${BASE}${T[l].dir}</loc>${L.map(k => `<xhtml:link rel="alternate" hreflang="${k}" href="${BASE}${T[k].dir}"/>`).join("")}</url>`).join("\n")}\n<url><loc>${BASE}app/</loc></url>\n</urlset>\n`);
 writeFileSync(R + "site/llms.txt", `# Onyx Rix\n\n> ${T.en.desc}\n\n- App (free, no account): ${BASE}app/\n- Overview: ${BASE}en/ (also fr, de, it)\n- Privacy: ${BASE}confidentialite.html#en\n\n## What it does\n${Object.values(T.en.p).map(x => `- ${x[1]}: ${x[2]}`).join("\n")}\n\n## What it does not do\n${T.en.truth.map(x => "- " + x).join("\n")}\n`);
-const miss = ["vallee.webp", "toc.webp", "aube.webp", "jour.webp", "dong.webp", "app-call.webp", "app-home.webp", "film.jpg", "fin.webp", "p-onyx.webp", "p-carillon.webp", "p-oubli.webp", "p-brume.webp", "og.jpg"].filter(f => !existsSync(R + "site/img/" + f)); console.log("images manquantes :", miss.join(" ") || "aucune");
+const miss = ["vallee.webp", "toc.webp", "aube.webp", "jour.webp", "dong.webp", ...L.flatMap(l => [`app-call-${l}.webp`, `app-home-${l}.webp`]), "film.jpg", "fin.webp", "p-onyx.webp", "p-carillon.webp", "p-oubli.webp", "p-brume.webp", "og.jpg"].filter(f => !existsSync(R + "site/img/" + f)); console.log("images manquantes :", miss.join(" ") || "aucune");
