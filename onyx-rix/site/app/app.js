@@ -50,10 +50,10 @@ function speak(text, end) {
 const hush = () => { speech?.cancel(); mouth(false); };
 const bub = $("#bubble"); let bubT;
 function say(text, { acts, form, voice = false, ms } = {}) {
-  clearTimeout(bubT); bub.replaceChildren(h("div", {}, text), form || "", acts ? h("div", { class: "acts" }, acts.map(([l, f, c]) => h("button", { type: "button", class: "b " + (c || ""), onclick: () => { quiet(); f?.(); } }, l))) : ""); bub.hidden = true; void bub.offsetWidth; bub.hidden = false; $("#notes").hidden = true;
+  clearTimeout(bubT); document.body.toggleAttribute("data-ask", !!form); bub.replaceChildren(h("div", {}, text), form || "", acts ? h("div", { class: "acts" }, acts.map(([l, f, c]) => h("button", { type: "button", class: "b " + (c || ""), onclick: () => { quiet(); f?.(); } }, l))) : ""); bub.hidden = true; void bub.offsetWidth; bub.hidden = false; $("#notes").hidden = true;
   if (voice) speak(text); if (!acts && !form) bubT = setTimeout(quiet, ms || Math.max(3200, text.length * 85));
 }
-const quiet = () => { clearTimeout(bubT); bub.hidden = true; $("#notes").hidden = false; };
+const quiet = () => { clearTimeout(bubT); document.body.removeAttribute("data-ask"); bub.hidden = true; $("#notes").hidden = false; };
 const fx = $("#fx");
 function ono(text, x, y, color, box = fx) { const e = h("b", { class: "ono", style: { left: x + "%", top: y + "%", rotate: (Math.random() * 24 - 12) + "deg", color: color || "" } }, text); box.append(e); setTimeout(() => e.remove(), 800); }
 const ringAt = (x, y, box = fx) => { const e = h("i", { class: "ring", style: { left: x + "%", top: y + "%" } }); box.append(e); setTimeout(() => e.remove(), 650); };
