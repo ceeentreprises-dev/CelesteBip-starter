@@ -1,0 +1,27 @@
+{
+  "id": "/app/",
+  "name": "Onyx Rix",
+  "short_name": "Onyx Rix",
+  "description": "Le compagnon qui toque, appelle et réveille. Rappels, budget, météo, écrans. Sans compte, sans publicité.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./?src=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#16264f",
+  "theme_color": "#16264f",
+  "categories": ["productivity", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nouveau rappel", "short_name": "Rappel", "url": "./?do=new", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Veilleuse et réveil", "short_name": "Veilleuse", "url": "./?do=night", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ma journée", "short_name": "Journée", "url": "./?do=brief", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mode télévision", "short_name": "Télé", "url": "./?tv=1", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ],
+  "share_target": { "action": "./", "method": "GET", "params": { "title": "title", "text": "text", "url": "url" } }
+}

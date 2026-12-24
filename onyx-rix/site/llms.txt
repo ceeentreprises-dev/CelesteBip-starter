@@ -1,0 +1,22 @@
+# Onyx Rix
+
+> Onyx knocks on your screen, calls you and wakes you up. Reminders, weather, budget, crypto, TV: an animated companion, free, with no account and no ads.
+
+- App (free, no account): https://onyx-rix.vercel.app/app/
+- Overview: https://onyx-rix.vercel.app/en/ (also fr, de, it)
+- Privacy: https://onyx-rix.vercel.app/confidentialite.html#en
+
+## What it does
+- He knocks: Tell him “call mum tomorrow at 6 pm”. Tomorrow at 6 pm, two little knocks on the screen.
+- He calls you: For what really matters, your screen rings like a phone call. You pick up, he speaks.
+- He wakes you up: In the morning, Carillon the warrior strikes his bell. Tap it three times to stop it.
+- He tells you your day: When you wake up, Onyx says the time, your local weather and what's coming.
+- He looks after your money: “Coffee 4.50” and it's noted. Pactole the marmot tells you what's left per day and watches your crypto.
+- He picks your evening: Laugh, travel, learn? Lucarne opens the right channel, and Onyx settles on your TV.
+- He makes you breathe: Goupil invites you to the hot tub: two minutes of slow breathing under the stars.
+- He gives you a snowflake: A digital fingerprint only you own, to sign your messages. It stays on your device.
+
+## What it does not do
+- A website can't ring when it's closed. Leave Onyx open at night, or copy your reminders to your phone's calendar: that one always rings.
+- Your snowflake is not an official ID.
+- Crypto prices are indicative. Onyx gives no financial advice.

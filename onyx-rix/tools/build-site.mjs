@@ -1,0 +1,74 @@
+// Fabrique les pages du site : node tools/build-site.mjs
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { T, L, PRIV } from "./textes.mjs";
+const R = fileURLToPath(new URL("..", import.meta.url)), C = JSON.parse(readFileSync(R + "tools/site.config.json", "utf8")), BASE = process.env.BASE || C.base;
+const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"), nb = s => e(s).replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (h|Uhr|pm|am)\b/g, "$1\u00a0$2").replace(/(\bà|\bniveau|\blevel|\bStufe|\blivello) (\d)/g, "$1\u00a0$2");
+const alt = L.map(l => `<link rel="alternate" hreflang="${l}" href="${BASE}${T[l].dir}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${BASE}en/">`;
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L21 12z"/></svg>';
+const pan = (t, k, img, { o = "", c = "", ono = "", ph = "", alt = "" } = {}) => { const [a, h, p] = t.p[k]; return `<article class="pan${ph ? " ph" : ""}"><div class="cut"><div class="im">${img ? `<img src="${img}" alt="${e(alt)}" loading="lazy" decoding="async"${o ? ` style="--o:${o}"` : ""}>` : ""}</div></div>${ph ? `<div class="phone"><img src="${ph}" alt="" loading="lazy" decoding="async"></div>` : ""}${a ? `<b class="ono ${ono}" aria-hidden="true">${nb(a)}</b>` : ""}<div class="txt ${c}"><h3>${nb(h)}</h3><p>${nb(p)}</p></div></article>`; };
+const lang = (l, rel, page) => `<ul class="lang" aria-label="Langue / Language">${L.map(k => `<li><a href="${rel}${page ? page + "#" + k : T[k].dir || "./"}" hreflang="${k}" lang="${k}"${k === l ? ' aria-current="true"' : ""} title="${T[k].name}">${k.toUpperCase()}</a></li>`).join("")}</ul>`;
+for (const l of L) {
+  const t = T[l], rel = t.dir ? "../" : "./", I = rel + "img/", url = BASE + t.dir, yt = C.film[l] || C.film.en || C.film.fr;
+  const ld = [{ "@context": "https://schema.org", "@type": "WebApplication", name: "Onyx Rix", url: BASE + "app/", description: t.desc, applicationCategory: "LifestyleApplication", operatingSystem: "iOS, Android, Windows, macOS, Linux", browserRequirements: "Requires JavaScript", inLanguage: L, isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "CHF" }, image: BASE + "img/og.jpg", publisher: { "@type": "Organization", name: "Céleste BIP" } }, { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: t.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
+  if (yt) ld.push({ "@context": "https://schema.org", "@type": "VideoObject", name: "Onyx Rix", description: t.filmP, thumbnailUrl: [BASE + "img/film.jpg"], uploadDate: C.film.date, duration: C.film.duration, embedUrl: "https://www.youtube-nocookie.com/embed/" + yt, contentUrl: "https://www.youtube.com/watch?v=" + yt });
+  const html = `<!doctype html>
+<html lang="${l}" data-base="${rel}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${e(t.title)}</title>
+<meta name="description" content="${e(t.desc)}">
+<link rel="canonical" href="${url}">
+${alt}
+<meta name="theme-color" content="#16264f">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Onyx Rix"><meta property="og:locale" content="${t.loc}"><meta property="og:url" content="${url}">
+<meta property="og:title" content="${e(t.title)}"><meta property="og:description" content="${e(t.desc)}"><meta property="og:image" content="${BASE}img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${rel}app/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="${rel}app/icon-180.png">
+<link rel="preload" href="${rel}fonts/dela-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${rel}fonts/fonts.css"><link rel="stylesheet" href="${rel}site.css">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+</head>
+<body>
+<a class="skip" href="#main">${e(t.skip)}</a>
+<header class="hero" data-toc="${e(l === "en" ? "KNOCK!" : l === "de" ? "KLOPF!" : l === "it" ? "TOC!" : "TOC !")}">
+<picture><source media="(min-width:860px)" srcset="${I}vallee.webp"><img class="sky" src="${rel}app/img/b_night.webp" alt="" fetchpriority="high"></picture>
+<div class="top"><b>Onyx Rix</b>${lang(l, rel)}</div>
+<h1><span>${e(t.h1[0])}</span> <span>${e(t.h1[1])}</span></h1>
+<div class="cat"><img src="${rel}app/img/form_onyx.webp" alt="Onyx"></div>
+<div class="say"><p>${nb(t.lead)}</p><div><a class="btn" href="${rel}app/">${e(t.cta)}</a><a class="btn k" href="#film">${PLAY}${e(t.film)}</a></div><small>${nb(t.free)}</small></div>
+</header>
+<main id="main">
+<section class="sheet"><h2>${nb(t.does)}</h2>
+<div class="row a">${pan(t, "toc", I + "toc.webp", { alt: "Onyx", o: "50% 40%" })}${pan(t, "call", I + "aube.webp", { ph: I + "app-call.webp", c: "r", ono: "g" })}</div>
+<div class="row b">${pan(t, "day", I + "jour.webp", { ph: I + "app-home.webp" })}${pan(t, "alarm", I + "dong.webp", { alt: "Carillon", c: "r", ono: "v" })}</div>
+<div class="row c">${pan(t, "money", rel + "app/img/k_pactole.webp", { alt: "Pactole" })}${pan(t, "tv", rel + "app/img/k_lucarne.webp", { alt: "Lucarne" })}${pan(t, "spa", rel + "app/img/k_goupil.webp", { alt: "Goupil", c: "r" })}</div>
+<article class="flake"><canvas id="flocon" width="640" height="640" aria-hidden="true"></canvas><div><h3>${nb(t.p.flake[1])}</h3><p>${nb(t.p.flake[2])}</p></div></article>
+</section>
+<section class="film" id="film"><div class="in"><h2>${e(t.filmH)}</h2><p>${nb(t.filmP)}</p>
+${yt ? `<button class="player" type="button" data-yt="${yt}" data-title="Onyx Rix" aria-label="${e(t.play)}"><img src="${I}film.jpg" alt="" loading="lazy"><span>${PLAY}</span></button>` : `<div class="player"><img src="${I}film.jpg" alt="Onyx Rix" loading="lazy"></div>`}
+</div></section>
+<section class="cast"><h2>${nb(t.castH)}</h2><div class="strips">${[["onyx", "50% 88%"], ["carillon", "50% 14%"], ["oubli", "50% 40%"], ["brume", "50% 90%"]].map(([k, o]) => `<article class="strip"><div class="cut"><div class="im"><img src="${I}p-${k}.webp" alt="" loading="lazy" decoding="async" style="--o:${o}"></div></div><div class="w"><h3>${nb(t.cast[k][0])}</h3><p>${nb(t.cast[k][1])}</p></div></article>`).join("")}</div></section>
+<div class="two"><section class="truth"><h2>${nb(t.truthH)}</h2><ul>${t.truth.map(x => `<li>${nb(x)}</li>`).join("")}</ul></section>
+<section class="faq"><h2>${nb(t.faqH)}</h2>${t.faq.map(([q, a]) => `<details><summary>${nb(q)}</summary><p>${nb(a)}</p></details>`).join("")}</section></div>
+</main>
+<section class="end"><img src="${I}fin.webp" alt="" loading="lazy" decoding="async"><h2>${nb(t.end)}</h2><a class="btn" href="${rel}app/">${e(t.app)}</a>
+<footer><span>${nb(t.foot)}</span><a href="${rel}confidentialite.html#${l}">${e(t.priv)}</a><a href="${C.source}" rel="noopener">${e(t.src)}</a>${lang(l, rel)}</footer></section>
+<script type="module" src="${rel}site.js"></script>
+</body>
+</html>
+`;
+  mkdirSync(R + "site/" + t.dir, { recursive: true }); writeFileSync(R + "site/" + t.dir + "index.html", html); console.log(t.dir + "index.html", (html.length / 1024).toFixed(1) + " Ko");
+}
+const P = PRIV; writeFileSync(R + "site/confidentialite.html", `<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confidentialité, Privacy, Datenschutz | Onyx Rix</title><meta name="description" content="Onyx Rix : pas de compte, pas de serveur, pas de publicité, pas de mesure d'audience."><link rel="canonical" href="${BASE}confidentialite.html"><link rel="icon" href="app/icon-192.png" type="image/png"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="site.css"></head>
+<body><main class="page"><nav><a href="./">Onyx Rix</a>${L.map(l => `<a href="#${l}" lang="${l}">${T[l].name}</a>`).join("")}</nav>
+${L.map(l => { const [h, a, h2, li, h3, p] = P[l]; return `<section id="${l}" lang="${l}"><h1>${e(h)}</h1>${a.map(x => `<p>${nb(x)}</p>`).join("")}<h2>${e(h2)}</h2><ul>${li.map(x => `<li>${nb(x)}</li>`).join("")}</ul><h2>${e(h3)}</h2><p>${nb(p)}</p></section>`; }).join("\n")}
+</main></body></html>
+`);
+writeFileSync(R + "site/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
+writeFileSync(R + "site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${L.map(l => `<url><loc>${BASE}${T[l].dir}</loc>${L.map(k => `<xhtml:link rel="alternate" hreflang="${k}" href="${BASE}${T[k].dir}"/>`).join("")}</url>`).join("\n")}\n<url><loc>${BASE}app/</loc></url>\n</urlset>\n`);
+writeFileSync(R + "site/llms.txt", `# Onyx Rix\n\n> ${T.en.desc}\n\n- App (free, no account): ${BASE}app/\n- Overview: ${BASE}en/ (also fr, de, it)\n- Privacy: ${BASE}confidentialite.html#en\n\n## What it does\n${Object.values(T.en.p).map(x => `- ${x[1]}: ${x[2]}`).join("\n")}\n\n## What it does not do\n${T.en.truth.map(x => "- " + x).join("\n")}\n`);
+const miss = ["vallee.webp", "toc.webp", "aube.webp", "jour.webp", "dong.webp", "app-call.webp", "app-home.webp", "film.jpg", "fin.webp", "p-onyx.webp", "p-carillon.webp", "p-oubli.webp", "p-brume.webp", "og.jpg"].filter(f => !existsSync(R + "site/img/" + f)); console.log("images manquantes :", miss.join(" ") || "aucune");

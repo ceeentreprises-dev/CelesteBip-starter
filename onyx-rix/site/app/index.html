@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Onyx Rix</title>
+<meta name="description" content="Le compagnon qui toque, appelle et réveille. Rappels, budget, météo, écrans. Sans compte, sans publicité.">
+<meta name="theme-color" content="#16264f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Onyx Rix">
+<meta name="robots" content="index,follow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' data: blob:;media-src 'self' blob:;style-src 'self' 'unsafe-inline';script-src 'self' blob:;worker-src 'self' blob:;connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.coingecko.com https://api.frankfurter.dev;base-uri 'none';form-action 'none'">
+</head>
+<body data-phase="night" data-tab="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M12 20.4c-3 0-5.2-1.4-5.2-3.6 0-2.4 2.7-4.6 5.2-4.6s5.2 2.2 5.2 4.6c0 2.2-2.2 3.6-5.2 3.6Z"/><ellipse cx="4.7" cy="11" rx="1.9" ry="2.5"/><ellipse cx="19.3" cy="11" rx="1.9" ry="2.5"/><ellipse cx="9" cy="6.3" rx="2" ry="2.7"/><ellipse cx="15" cy="6.3" rx="2" ry="2.7"/></symbol>
+<symbol id="i-rem" viewBox="0 0 24 24"><path d="M5.5 17.5h13l-1.6-2.6V10a4.9 4.9 0 0 0-9.8 0v4.900z"/><path d="M12 5.100V3M9.800 20.400c.6.7 1.300 1 2.200 1s1.600-.3 2.200-1"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><path d="M14.800 8.700c-.7-.9-1.700-1.300-2.900-1.300-1.700 0-2.900.8-2.900 2.200 0 3.100 6 1.400 6 4.700 0 1.500-1.300 2.400-3.100 2.400-1.400 0-2.500-.5-3.200-1.500M12 5.600v12.800"/></symbol>
+<symbol id="i-screens" viewBox="0 0 24 24"><rect x="2.800" y="4.500" width="18.400" height="12" rx="2"/><path d="M8.500 20.300h7M12 16.500v3.800"/></symbol>
+<symbol id="i-team" viewBox="0 0 24 24"><path d="m4 17.500-1.200-9.300 4.900 3.500L12 4.500l4.300 7.200 4.900-3.500L20 17.500zM4.300 20.500h15.400"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.800v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M18.500 5.500l-2.100 2.100M7.600 16.400l-2.100 2.100"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M12.500 6l6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.800 4.500 4.700L19 7.200"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-toc" viewBox="0 0 24 24"><path d="M9 21v-8.500a1.800 1.800 0 0 1 3.600 0V9.300a1.800 1.800 0 0 1 3.600 0v2a1.700 1.700 0 0 1 3.300.5V16c0 3-2 5-5 5z"/><path d="M4 9.500 6 11M6.300 4.300l1.400 2.400M11.500 2.700l-.2 2.700"/></symbol>
+<symbol id="i-call" viewBox="0 0 24 24"><path d="M6.500 3.500 9.700 8 7.800 10.200c1 2.600 3.200 4.800 5.900 5.900l2.200-1.900 4.600 3.200c-.3 2-1.700 3.200-3.700 3.200C10 20.600 3.500 14 3.500 7.200c0-2 1.100-3.400 3-3.700z"/></symbol>
+<symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.300"/><path d="M12 9v4.300l2.800 1.700M3.500 6.800 7 3.800M20.500 6.800 17 3.800"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M7.800 7.300 12 3.200l4.200 4.100M5 12v6.500A2.500 2.500 0 0 0 7.500 21h9a2.500 2.500 0 0 0 2.500-2.500V12"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.800 14.300A8.300 8.300 0 0 1 9.700 4.200a8.300 8.300 0 1 0 10.100 10.100z"/></symbol>
+<symbol id="i-float" viewBox="0 0 24 24"><rect x="2.800" y="4" width="18.400" height="14" rx="2"/><rect x="12" y="10.500" width="7" height="5.500" rx="1" fill="currentColor"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="m4 17 5-5.500 4 4.200 2.500-2.200 4.500 4"/><circle cx="15.800" cy="8.800" r="1.500"/></symbol>
+<symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200 3.800 16.800M9.500 4l2.500 2.300L14.500 4M9.500 20l2.500-2.300L14.500 20"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7.500 4.500v15l12-7.500z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V7.700a4 4 0 0 1 8 0v2.800"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L20 9.300M20 4v5.300h-5.300"/></symbol>
+<symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12.500h18v2a5.500 5.500 0 0 1-5.500 5.500h-7A5.500 5.500 0 0 1 3 14.500zM8 9.500c-1.300-1.500 1.300-2.500 0-4M12.500 9.500c-1.300-1.500 1.300-2.500 0-4M17 9.500c-1.300-1.500 1.300-2.500 0-4"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13"/></symbol>
+</defs></svg>
+
+<div id="sky" aria-hidden="true"><div class="bg" data-p="dawn"></div><div class="bg" data-p="day"></div><div class="bg" data-p="dusk"></div><div class="bg" data-p="night"></div><div id="veil"></div><canvas id="wx"></canvas></div>
+
+<main id="stage">
+  <header id="hud">
+    <div><h1 id="time">--:--</h1><p id="date"></p><button id="wxline" type="button"></button></div>
+    <div class="hudr"><button id="lvl" type="button"><svg class="ringp" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="ringv" cx="22" cy="22" r="19" pathLength="100"/></svg><b id="lvln">1</b></button><button id="gear" class="ico" type="button"><svg><use href="#i-gear"/></svg></button></div>
+  </header>
+  <div id="notes"></div>
+  <div id="bubble" role="status" aria-live="polite" hidden></div>
+  <div id="home"><canvas id="onyx" role="img" aria-label="Onyx"></canvas></div>
+  <div id="fx" aria-hidden="true"></div>
+</main>
+<section id="sheet" aria-live="off" hidden><div id="snow" aria-hidden="true"></div><div id="panel"></div></section>
+<div id="dock">
+  <form id="ask"><button type="button" id="mic" class="ico"><svg><use href="#i-mic"/></svg></button><input id="say" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="240"><button id="go" class="ico" type="submit"><svg><use href="#i-send"/></svg></button></form>
+  <nav id="tabs"></nav>
+</div>
+<div id="over" hidden></div>
+<dialog id="dlg"></dialog>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#16264f;color:#fff;font:700 18px sans-serif;padding:24px;text-align:center">Onyx a besoin de JavaScript pour se réveiller. / Onyx needs JavaScript to wake up.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
