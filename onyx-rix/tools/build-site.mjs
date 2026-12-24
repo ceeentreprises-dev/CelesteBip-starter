@@ -45,6 +45,7 @@ ${alt}
 <div class="row a">${pan(t, "toc", I + "toc.webp", { alt: "Onyx", o: "37% 40%" })}${pan(t, "call", I + "aube.webp", { ph: I + `app-call-${l}.webp`, c: "r", ono: "g" })}</div>
 <div class="row b">${pan(t, "day", I + "jour.webp", { ph: I + `app-home-${l}.webp` })}${pan(t, "alarm", I + "dong.webp", { alt: "Carillon", c: "r", ono: "v" })}</div>
 <div class="row c">${pan(t, "money", rel + "app/img/k_pactole.webp", { alt: "Pactole" })}${pan(t, "tv", rel + "app/img/k_lucarne.webp", { alt: "Lucarne" })}${pan(t, "spa", rel + "app/img/k_goupil.webp", { alt: "Goupil", c: "r" })}</div>
+<div class="row d">${pan(t, "all", I + `bureau-${l}.webp`, { o: "72% 50%", c: "td" })}</div>
 <article class="flake"><canvas id="flocon" width="640" height="640" aria-hidden="true"></canvas><div><h3>${nb(t.p.flake[1])}</h3><p>${nb(t.p.flake[2])}</p></div></article>
 </section>
 <section class="film" id="film"><div class="in"><h2>${e(t.filmH)}</h2><p>${nb(t.filmP)}</p>

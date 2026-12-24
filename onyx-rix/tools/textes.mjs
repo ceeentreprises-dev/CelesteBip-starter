@@ -16,6 +16,7 @@ export const T = {
       money: ["", "Il garde tes sous", "« Café 4.50 » et c'est noté. Pactole la marmotte te dit combien il te reste par jour et surveille tes cryptos."],
       tv: ["", "Il choisit ta soirée", "Rire, voyager, apprendre ? Lucarne ouvre la bonne chaîne, et Onyx se pose sur ta télé."],
       spa: ["", "Il te fait souffler", "Goupil t'invite au bain chaud : deux minutes de respiration sous les étoiles."],
+      all: ["", "Il est sur tous tes écrans", "Téléphone, ordinateur, télé : ouvre la même adresse et pose Onyx où tu veux. Rien à installer."],
       flake: ["", "Il te donne un flocon", "Une empreinte numérique que toi seul possèdes, pour signer tes messages. Elle reste sur ton appareil."]
     },
     filmH: "Le film", filmP: "Une vallée où les promesses s'effacent. Un gardien en pause dans l'espace. Un guerrier qui n'oublie jamais.", play: "Lancer le film",
@@ -40,6 +41,7 @@ export const T = {
       money: ["", "He looks after your money", "“Coffee 4.50” and it's noted. Pactole the marmot tells you what's left per day and watches your crypto."],
       tv: ["", "He picks your evening", "Laugh, travel, learn? Lucarne opens the right channel, and Onyx settles on your TV."],
       spa: ["", "He makes you breathe", "Goupil invites you to the hot tub: two minutes of slow breathing under the stars."],
+      all: ["", "He lives on all your screens", "Phone, computer, TV: open the same address and put Onyx wherever you like. Nothing to install."],
       flake: ["", "He gives you a snowflake", "A digital fingerprint only you own, to sign your messages. It stays on your device."]
     },
     filmH: "The film", filmP: "A valley where promises fade. A guardian on a break in space. A warrior who never forgets.", play: "Play the film",
@@ -64,6 +66,7 @@ export const T = {
       money: ["", "Er hütet dein Geld", "«Kaffee 4.50», schon notiert. Murmeltier Pactole sagt dir, was pro Tag übrig bleibt, und behält deine Kryptos im Blick."],
       tv: ["", "Er wählt deinen Abend", "Lachen, reisen, lernen? Lucarne öffnet den passenden Sender, und Onyx sitzt auf deinem Fernseher."],
       spa: ["", "Er lässt dich durchatmen", "Goupil lädt dich ins warme Bad ein: zwei Minuten ruhig atmen unter den Sternen."],
+      all: ["", "Er lebt auf all deinen Bildschirmen", "Handy, Computer, Fernseher: Öffne dieselbe Adresse und setz Onyx hin, wo du willst. Nichts zu installieren."],
       flake: ["", "Er schenkt dir eine Schneeflocke", "Ein digitaler Fingerabdruck, den nur du besitzt, um Nachrichten zu signieren. Er bleibt auf deinem Gerät."]
     },
     filmH: "Der Film", filmP: "Ein Tal, in dem Versprechen verblassen. Ein Wächter in der Pause im All. Ein Krieger, der nie vergisst.", play: "Film starten",
@@ -88,6 +91,7 @@ export const T = {
       money: ["", "Custodisce i tuoi soldi", "«Caffè 4.50» ed è annotato. La marmotta Pactole ti dice quanto ti resta al giorno e tiene d'occhio le tue cripto."],
       tv: ["", "Sceglie la tua serata", "Ridere, viaggiare, imparare? Lucarne apre il canale giusto e Onyx si siede sulla tua TV."],
       spa: ["", "Ti fa respirare", "Goupil ti invita nella vasca calda: due minuti di respiro lento sotto le stelle."],
+      all: ["", "Vive su tutti i tuoi schermi", "Telefono, computer, TV: apri lo stesso indirizzo e metti Onyx dove vuoi. Niente da installare."],
       flake: ["", "Ti dona un fiocco di neve", "Un'impronta digitale che possiedi solo tu, per firmare i tuoi messaggi. Resta sul tuo dispositivo."]
     },
     filmH: "Il film", filmP: "Una valle dove le promesse svaniscono. Un guardiano in pausa nello spazio. Un guerriero che non dimentica mai.", play: "Avvia il film",
