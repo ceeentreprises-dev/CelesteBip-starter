@@ -45,7 +45,7 @@ body[data-open] #bubble::after,body[data-open] #bubble::before{display:none}
 body[data-sheet=dark] #panel .b:not(.g){border-color:#060b20}
 /* onomatopées */
 #fx,.ofx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
-.ono{position:absolute;white-space:nowrap;font:400 clamp(46px,15vw,86px)/1 Dela;color:var(--gold);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;translate:-50% -50%;animation:ono .75s cubic-bezier(.2,1.7,.4,1) both}
+.ono{position:absolute;white-space:nowrap;font:400 min(clamp(46px,15vw,86px),calc(76vw / var(--n,5)))/1 Dela;color:var(--gold);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;translate:-50% -50%;animation:ono .75s cubic-bezier(.2,1.7,.4,1) both}
 @keyframes ono{0%{scale:.2;opacity:0}22%{scale:1.150;opacity:1}70%{scale:1;opacity:1}100%{scale:1.040;opacity:0}}
 .ring{position:absolute;translate:-50% -50%;width:20px;height:20px;border-radius:50%;border:5px solid #fff;animation:ring .6s ease-out both}@keyframes ring{to{width:280px;height:280px;opacity:0;border-width:1px}}
 .paw{position:absolute;width:min(46vw,220px);translate:-50% -30%;animation:paw .5s ease-out both}@keyframes paw{0%{scale:.35;opacity:0}35%{scale:1.060;opacity:1}65%{scale:1;opacity:1}100%{scale:.8;opacity:0}}

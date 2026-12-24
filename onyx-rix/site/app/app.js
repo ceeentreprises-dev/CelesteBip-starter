@@ -55,7 +55,7 @@ function say(text, { acts, form, voice = false, ms } = {}) {
 }
 const quiet = () => { clearTimeout(bubT); document.body.removeAttribute("data-ask"); bub.hidden = true; $("#notes").hidden = false; };
 const fx = $("#fx");
-function ono(text, x, y, color, box = fx) { const e = h("b", { class: "ono", style: { left: x + "%", top: y + "%", rotate: (Math.random() * 24 - 12) + "deg", color: color || "" } }, text); box.append(e); setTimeout(() => e.remove(), 800); }
+function ono(text, x, y, color, box = fx) { const e = h("b", { class: "ono", style: { left: x + "%", top: y + "%", rotate: (Math.random() * 24 - 12) + "deg", color: color || "" } }, text); e.style.setProperty("--n", text.length); box.append(e); setTimeout(() => e.remove(), 800); }
 const ringAt = (x, y, box = fx) => { const e = h("i", { class: "ring", style: { left: x + "%", top: y + "%" } }); box.append(e); setTimeout(() => e.remove(), 650); };
 const TOC = { fr: "TOC !", en: "KNOCK!", de: "KLOPF!", it: "TOC!" };
 function knockFx(n = 2, box = fx) { snd.knock(n); navigator.vibrate?.([60, 120, 60]); if (onyx) { onyx.s.tlean = 1; onyx.pulse(1); setTimeout(() => onyx.s.tlean = 0, n * 330 + 300); } for (let i = 0; i < n; i++) setTimeout(() => { const x = 34 + i * 32 + Math.random() * 6, y = 44 + (i % 2) * 11; const p = h("img", { class: "paw", src: "img/paw.webp", alt: "", style: { left: x + "%", top: y + "%", rotate: (i % 2 ? 14 : -12) + "deg" } }); box.append(p); setTimeout(() => p.remove(), 520); ringAt(x, y, box); ono(TOC[S.lang], x + (i % 2 ? -4 : 6), y - 15, "", box); }, i * 240); }
