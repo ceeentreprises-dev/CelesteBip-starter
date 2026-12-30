@@ -68,3 +68,6 @@ button.icon { min-width: 0; width: 36px; height: 34px; padding: 0; font-size: 13
   font-size: 14px; white-space: nowrap; pointer-events: none;
 }
 #over-ach { color: #ffd23f; font-size: 14px; }
+.defi { color: #fff; font-weight: 700; font-size: 18px; max-width: 17em; text-wrap: balance; }
+#btn-defier { background: #ffb15c; box-shadow: 0 4px 0 #a8551a; font-size: 18px; }
+.screen a { color: #eaf7fb; line-height: 1.9; }

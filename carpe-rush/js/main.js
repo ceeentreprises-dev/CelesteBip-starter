@@ -11,6 +11,9 @@
   let demo = new CR.Game({});  // partie jouée par le bot derrière le menu
   let scale = 1;
   let unlockedThisGame = [];
+  const invitation = CR.Defi.lire(location.search);  // lien reçu d'un ami
+  let mode = invitation ? 'ami' : 'libre';           // libre | jour | ami
+  let graine = 0, equipement = {};
 
   CR.Audio.muted = save.muted;
 
@@ -38,9 +41,16 @@
     CR.Audio.stopMusic();
     $('menu-best').textContent = save.best;
     $('menu-gems').textContent = save.gems;
+    const jour = scoreDuJour();
+    $('btn-jour').textContent = jour ? `Défi du jour : ${jour}` : 'Défi du jour';
+    $('menu-defi').textContent = invitation ? `Un ami te défie : ${invitation.but} points à battre` : '';
+    $('menu-defi').classList.toggle('hidden', !invitation);
+    $('btn-play').textContent = invitation ? 'Relever le défi' : 'Jouer';
     $('btn-mute').textContent = 'Son : ' + (CR.Audio.muted ? 'non' : 'oui');
     show('menu');
   }
+
+  function scoreDuJour() { return save.jour.date === CR.Defi.jour() ? save.jour.best : 0; }
 
   let toastTimer;
   function toast(msg) {
@@ -108,7 +118,10 @@
   function startGame() {
     CR.Audio.init();
     CR.Audio.setMuted(CR.Audio.muted);
-    game = new CR.Game(save.upgrades, { onEvent });
+    // Ami : mêmes chutes et mêmes améliorations que lui. Jour : mêmes chutes pour tous, sans amélioration.
+    graine = mode === 'ami' ? invitation.graine : mode === 'jour' ? CR.Defi.jour() : CR.Defi.nouvelleGraine();
+    equipement = Object.assign({}, mode === 'ami' ? invitation.ameliorations : mode === 'jour' ? {} : save.upgrades);
+    game = new CR.Game(equipement, { onEvent, random: CR.Defi.hasard(graine) });
     game.botPlay = params.has('bot');
     unlockedThisGame = [];
     unlock('first');
@@ -127,13 +140,35 @@
     save.best = Math.max(save.best, game.score);
     save.gems += gems;
     save.games++;
+    if (mode === 'jour') save.jour = { date: graine, best: Math.max(save.jour.date === graine ? save.jour.best : 0, game.score) };
     CR.Storage.save();
     $('over-score').textContent = game.score;
     $('over-record').classList.toggle('hidden', !record || game.score === 0);
     $('over-gems').textContent = gems;
     $('over-stats').textContent = `Niveau ${game.level} · combo max ${game.bestCombo} · ${game.stats.gold} pièces`;
     $('over-ach').textContent = unlockedThisGame.length ? 'Succès : ' + unlockedThisGame.join(', ') : '';
+    let defi = '';
+    if (mode === 'ami') {
+      const ecart = invitation.but - game.score;
+      defi = ecart < 0 ? 'Défi gagné ! À ton tour de le provoquer.' : ecart === 0 ? 'Égalité parfaite.' : `Encore ${ecart} points et tu le bats.`;
+    } else if (mode === 'jour') {
+      defi = `Défi du jour : ton meilleur score est ${save.jour.best}`;
+    }
+    $('over-defi').textContent = defi;
+    $('over-defi').classList.toggle('hidden', !defi);
+    $('btn-defier').disabled = game.score === 0;
     show('over');
+  }
+
+  // ---------- Défier un ami ----------
+  async function defier() {
+    const url = CR.Defi.lien(location.origin + location.pathname, game.score, graine, equipement);
+    const text = `J'ai fait ${game.score} points à Carpe Rush. Tu fais mieux sur la même partie ?`;
+    if (navigator.share) {
+      try { await navigator.share({ text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(`${text} ${url}`); toast('Lien copié : envoie-le à un ami'); }
+    catch (e) { prompt('Copie ce lien et envoie-le à un ami :', url); }
   }
 
   function pause() {
@@ -184,7 +219,9 @@
 
   // ---------- Boutons ----------
   const click = fn => () => { CR.Audio.init(); CR.Audio.sfx('click'); fn(); };
-  $('btn-play').onclick = click(startGame);
+  $('btn-play').onclick = click(() => { mode = invitation ? 'ami' : 'libre'; startGame(); });
+  $('btn-jour').onclick = click(() => { mode = 'jour'; startGame(); });
+  $('btn-defier').onclick = defier;
   $('btn-again').onclick = click(startGame);
   $('btn-shop').onclick = click(() => { renderShop(); show('shop'); });
   $('btn-over-shop').onclick = click(() => { renderShop(); show('shop'); });

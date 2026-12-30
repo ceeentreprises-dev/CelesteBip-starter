@@ -20,7 +20,9 @@
       <h1>Carpe<br><span>Rush</span></h1>
       <p class="tag">Attrape l'or. Évite les bombes.</p>
       <p class="best">Record : <b id="menu-best">0</b> · <b id="menu-gems">0</b> 💎</p>
+      <p id="menu-defi" class="defi hidden"></p>
       <button id="btn-play" class="big">Jouer</button>
+      <button id="btn-jour">Défi du jour</button>
       <div class="row">
         <button id="btn-shop">Boutique</button>
         <button id="btn-ach">Succès</button>
@@ -67,11 +69,13 @@
     <section id="screen-over" class="screen hidden">
       <h2>Partie terminée</h2>
       <p class="score-big" id="over-score">0</p>
+      <p id="over-defi" class="defi hidden"></p>
       <p id="over-record" class="record hidden">Nouveau record !</p>
       <p class="stats" id="over-stats"></p>
       <p class="best">+<b id="over-gems">0</b> 💎</p>
       <div id="over-ach"></div>
       <button id="btn-again" class="big">Rejouer</button>
+      <button id="btn-defier">Défier un ami</button>
       <div class="row">
         <button id="btn-over-shop">Boutique</button>
         <button id="btn-menu">Menu</button>
@@ -83,6 +87,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/defi.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/game.js"></script>
   <script src="js/render.js"></script>

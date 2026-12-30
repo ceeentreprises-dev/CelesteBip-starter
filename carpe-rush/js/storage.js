@@ -7,6 +7,7 @@
     best: 0, gems: 0, games: 0, muted: false,
     upgrades: { magnet: 0, shield: 0, slow: 0, life: 0, treasure: 0 },
     achievements: {},
+    jour: { date: 0, best: 0 },   // meilleur score du défi du jour
   });
 
   CR.Storage = {

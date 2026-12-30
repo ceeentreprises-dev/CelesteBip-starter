@@ -17,6 +17,8 @@ Guide ta carpe, attrape l'or, évite les bombes.
 - **Bonus** : bouclier, aimant, ralenti, vie supplémentaire.
 - **Niveaux** : tout accélère tous les 400 points.
 - **Boutique** : chaque partie rapporte des 💎 pour améliorer les bonus.
+- **Défi entre amis** : à la fin d'une partie, un lien envoie le score à battre. L'ami joue les mêmes chutes, avec les mêmes améliorations. Le lien ne contient aucun nom.
+- **Défi du jour** : les mêmes chutes pour tout le monde, sans amélioration.
 - **9 succès**, sauvegarde automatique dans le navigateur, sons et musique générés sans fichier audio.
 
 Contrôles : glisse le doigt ou la souris, ou utilise les flèches. P ou Échap pour la pause.
@@ -37,6 +39,7 @@ carpe-rush/
 ├── js/render.js      dessin canvas, particules, HUD
 ├── js/audio.js       sons et musique (Web Audio)
 ├── js/storage.js     sauvegarde locale
+├── js/defi.js        défi du jour et défis entre amis
 ├── js/main.js        écrans, contrôles, boucle
 └── tools/balance.js  outil d'équilibrage par simulation
 ```
