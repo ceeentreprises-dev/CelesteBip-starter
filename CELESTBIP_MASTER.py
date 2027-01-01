@@ -59,17 +59,17 @@ PAGES = ROOT / "pages"  # pages éditoriales fixes (à propos…)
 ALLOWED_LINK_PREFIXES = PAY_PREFIXES + ("https://github.com/ceeentreprises-dev", "https://github.com/sponsors/ceeentreprises-dev")
 # (titre, prix affiché, description, lien du prestataire ; vide = « bientôt »)
 OFFERS = [
-    ("Séance « Démarrer avec l'IA »", "150 CHF",
-     "90 minutes en individuel, en ligne : configurer votre assistant, 3 cas concrets de votre quotidien, "
-     "règles de vérification et de confidentialité. Prix pilote, 10 places.", GUMROAD_PREFIX + "lkeew"),
-    ("Atelier collectif pilote", "20 CHF",
-     "2 heures en petit groupe (max. 15) pour découvrir l'IA, essayer et poser vos questions. "
-     "La date est confirmée par e-mail après réservation.", GUMROAD_PREFIX + "ndevn"),
-    ("Adhésion de soutien", "10 CHF / mois",
-     "Accès prioritaire aux ateliers, un nouveau guide pratique chaque mois. Résiliable à tout moment.", GUMROAD_PREFIX + "xjbem"),
-    ("Atelier PME sur site (3 h, jusqu'à 12 personnes)", "900 CHF",
-     "Exercices pratiques adaptés à votre structure, méthode de vérification et préparation "
-     "d'une charte d'usage interne. Format pilote en préparation.", ""),
+    ("Politique d'usage de l'IA en 1 page", "gratuit",
+     "Un modèle modifiable à compléter avec votre équipe : outils autorisés, données interdites, relecture obligatoire. "
+     "Fichier texte en français ; saisissez 0 au moment du téléchargement.", GUMROAD_PREFIX + "ecdccd"),
+    ("Six outils pour indépendants suisses", "gratuit",
+     "Devis avec TVA, relances, taux horaire et marge, à utiliser dans votre navigateur.", GUMROAD_PREFIX + "tlutup"),
+    ("Kit sécurité IA pour PME", "65,91 USD",
+     "Politique d'usage, tableau des données à ne pas partager, liste de contrôle fournisseur et plan en 8 points. "
+     "Modèles d'information à adapter, pas un conseil juridique.", GUMROAD_PREFIX + "ehrzed"),
+    ("Pack petite entreprise", "91,35 USD",
+     "Le kit sécurité IA, 30 réponses aux avis Google et 50 scripts de relance. "
+     "Fichiers texte modifiables et tableau de suivi.", GUMROAD_PREFIX + "ngbcl"),
 ]
 
 CSS = r"""
@@ -157,7 +157,7 @@ HTML_TEMPLATE = '''<!doctype html>
 <link rel="canonical" href="{{SITE_URL}}"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:url" content="{{SITE_URL}}">
 <meta property="og:title" content="CelestBIP | L'humain d'abord. L'IA pour apprendre et créer.">
-<meta property="og:description" content="Séances, ateliers et guide gratuit pour utiliser l'IA avec méthode, en Suisse romande.">
+<meta property="og:description" content="Guide gratuit, articles et modèles pour utiliser l'IA avec méthode, en Suisse romande.">
 <meta property="og:image" content="{{SITE_URL}}og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css"></head>
 <body><a class="skip" href="#contenu">Aller au contenu</a>
@@ -173,8 +173,8 @@ HTML_TEMPLATE = '''<!doctype html>
 <div class="grid"><article class="card"><span class="num">01</span><h3>Comprendre</h3><p>Découvrir ce que l'intelligence artificielle peut faire, et connaître ses limites.</p></article>
 <article class="card"><span class="num">02</span><h3>Essayer</h3><p>Apprendre avec de petits exemples accessibles, sans compétence technique obligatoire.</p></article>
 <article class="card"><span class="num">03</span><h3>Partager</h3><p>Mettre des connaissances utiles à disposition du plus grand nombre, gratuitement.</p></article></div></div></section>
-<section id="offres" class="banded"><div class="wrap"><p class="eyebrow">Offres pilotes</p><h2>Apprendre l'IA avec un humain, à votre rythme.</h2>
-<p class="section-intro">Pour les particuliers, indépendants et petites structures de Suisse romande qui veulent utiliser l'IA de façon utile et prudente. Paiement sécurisé par Gumroad (carte ou PayPal).</p>
+<section id="offres" class="banded"><div class="wrap"><p class="eyebrow">Modèles et outils</p><h2>Des documents prêts à adapter, à votre rythme.</h2>
+<p class="section-intro">Pour les indépendants et petites structures qui veulent utiliser l'IA de façon utile et prudente. Tout est numérique et se télécharge en ligne. Paiement sécurisé par Gumroad (carte ou PayPal).</p>
 <div class="grid">{{OFFERS_BLOCK}}</div></div></section>
 <section id="articles"><div class="wrap"><p class="eyebrow">Articles</p><h2>Des méthodes simples, à lire en cinq minutes.</h2>
 <div class="grid">{{ARTICLES_BLOCK}}</div></div></section>
@@ -184,10 +184,10 @@ HTML_TEMPLATE = '''<!doctype html>
 <a class="button" href="installer-celestbip-soi-meme.pdf" download>Télécharger gratuitement le PDF</a></div>
 <aside class="note">Libre d'accès. Sans inscription. Sans abonnement obligatoire. Le guide et cette page restent disponibles à tout moment, tant que le site est hébergé.</aside></div></section>
 <section id="soutenir"><div class="wrap"><div class="support"><p class="eyebrow">Soutien volontaire</p><h2>Un soutien libre, pour une idée utile à tous.</h2>
-<p>Vous êtes une entreprise, une commune ou une association ? Financez une action précise : des places d'atelier offertes, un guide gratuit, une séance pour un public qui n'y aurait pas accès. Trois niveaux : soutien matériel (lieu, équipement), partenaire pilote, partenaire principal. Budget et bilan d'impact fournis, sans exclusivité ni contrôle éditorial.</p>
+<p>Vous êtes une entreprise, une commune ou une association ? Financez une action précise : un guide gratuit, sa traduction ou une série d'articles pour un public qui n'y aurait pas accès. Budget et bilan factuel fournis, sans exclusivité ni contrôle éditorial.</p>
 <p>CelestBIP n'est ni une association reconnue d'utilité publique, ni une offre d'investissement.</p>
 {{SUPPORT_BLOCK}}
-<p class="disclosure">Les fonds éventuels serviront à la préparation, au travail humain nécessaire, au fonctionnement et aux développements du projet. Un budget détaillé sera présenté avant toute collecte. Aucun résultat ni remboursement n'est promis.</p>
+<p class="disclosure">Les fonds éventuels serviront à la préparation des contenus, au fonctionnement et aux développements du projet. Un budget détaillé sera présenté avant toute collecte. Aucun résultat ni remboursement n'est promis.</p>
 </div></div></section></main>
 <footer><div class="wrap foot"><div><strong>CelestBIP</strong> · Idées · Outils · Avenir</div><div><a href="carpe-rush/">Jouer gratuitement à Carpe Rush</a></div><div>Projet indépendant · Paiements traités par Gumroad, aucune donnée bancaire stockée par CelestBIP.</div></div></footer>
 </body></html>'''
@@ -387,7 +387,7 @@ def offers_html(offers=None) -> str:
     cards = []
     for i, (title, price, desc, url) in enumerate(offers if offers is not None else OFFERS, 1):
         if url.startswith(PAY_PREFIXES) and '"' not in url:
-            cta = f'<a class="button" href="{escape(url)}" rel="noopener">Réserver · {escape(price)}</a>'
+            cta = f'<a class="button" href="{escape(url)}" rel="noopener">Obtenir · {escape(price)}</a>'
         else:
             cta = f'<p class="muted"><strong>{escape(price)}</strong> · bientôt disponible</p>'
         cards.append(f'<article class="card"><span class="num">{i:02d}</span><h3>{escape(title)}</h3>'
@@ -573,7 +573,7 @@ def build() -> dict:
         "<p>Cette page est accessible librement : elle ne vérifie pas qu'un paiement a été reçu. "
         "Consultez le statut et le reçu éventuel directement auprès du prestataire utilisé, notamment Gumroad.</p>"
         "<p>Si votre achat est confirmé par le prestataire, suivez les indications de son reçu "
-        "pour la réservation, la livraison ou la suite de votre demande. Si le statut reste incertain, "
+        "pour le téléchargement ou la suite de votre demande. Si le statut reste incertain, "
         "vérifiez-le avant de recommencer le paiement.</p>", "merci.html", index=False), encoding="utf-8")
     static = []
     for md in sorted(PAGES.glob("*.md")):

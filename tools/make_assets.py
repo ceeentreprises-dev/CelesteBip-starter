@@ -74,40 +74,35 @@ def partner_pdf():
                             title="CelestBIP - Dossier partenaires", author="CelestBIP")
     P = lambda s, st=n: Paragraph(s, st)  # noqa: E731
     levels = Table([
-        [P("Niveau", cellb), P("Contribution", cellb), P("Contreparties", cellb)],
-        [P("Soutien matériel", cellb), P("Lieu, équipement, impressions ou expertise", cell),
-         P("Remerciement sur le site et lors de l'atelier", cell)],
-        [P("Partenaire pilote", cellb), P("500 CHF : 1 atelier de 15 places offertes", cell),
-         P("Logo sur la page de l'atelier, bilan chiffré", cell)],
-        [P("Partenaire principal", cellb), P("1'500 CHF : cycle de 3 ateliers + guide gratuit", cell),
-         P("Mention « avec le soutien de », intervention de 10 min, bilan d'impact", cell)],
-    ], colWidths=[110, 180, 213])
+        [P("Formule", cellb), P("Contribution", cellb), P("Contreparties", cellb)],
+        [P("Recommander", cellb), P("Faire connaître le guide gratuit et les articles à son public", cell),
+         P("Supports numériques librement diffusables", cell)],
+        [P("Financer un contenu", cellb), P("Un guide, une traduction ou une série d'articles, budget à convenir", cell),
+         P("Mention « avec le soutien de » et bilan factuel", cell)],
+    ], colWidths=[110, 205, 188])
     levels.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e6f3fa")),
         ("LINEBELOW", (0, 0), (-1, -1), .5, colors.HexColor("#bdd4e2")),
         ("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 6),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
     story = [P("CelestBIP · Dossier partenaires", t),
-             P("Financer une action précise pour rendre l'IA accessible", sub), Spacer(1, 40),
+             P("Financer un contenu utile pour rendre l'IA accessible", sub), Spacer(1, 40),
              P("Le projet", h),
              P("CelestBIP aide les particuliers, indépendants et petites structures de Suisse romande à utiliser "
-               "l'intelligence artificielle de façon utile et prudente : séances individuelles, ateliers en petit "
-               "groupe et guide gratuit. L'humain d'abord, l'IA comme outil."),
+               "l'intelligence artificielle de façon utile et prudente : guide gratuit, articles et modèles "
+               "numériques à télécharger. L'humain d'abord, l'IA comme outil."),
              P("L'action à financer", h),
-             P("Des ateliers de 2 heures (max. 15 personnes) offerts à un public qui n'y aurait pas accès : "
-               "aînés, demandeurs d'emploi, associations, petits commerces. Contenu : comprendre l'IA, l'essayer "
-               "sur des cas concrets, vérifier les réponses, protéger ses données."),
-             P("Niveaux de partenariat", h), levels,
-             P("Budget type d'un atelier offert (500 CHF)", h),
-             P("Préparation et animation 300 CHF · supports imprimés et guide 60 CHF · lieu ou outils en ligne "
-               "80 CHF · bilan et suivi 60 CHF. Ajusté aux coûts réels, détaillé avant engagement."),
-             P("Résultats mesurables", h),
-             P("Nombre de participants, questionnaire avant/après (aisance, confiance), taux de satisfaction, "
-               "contenus produits. Bilan écrit transmis dans les 30 jours."),
+             P("Un contenu gratuit pour un public peu servi : aînés, demandeurs d'emploi, associations, petits "
+               "commerces. Sujets : comprendre l'IA, l'essayer sur des cas concrets, vérifier les réponses, "
+               "protéger ses données."),
+             P("Deux formules", h), levels,
+             P("Budget", h),
+             P("Détaillé par écrit avant tout engagement, selon le contenu choisi. Aucun montant n'est demandé "
+               "avant un accord signé."),
              P("Nos engagements et limites", h),
-             P("Aucune promesse d'audience ou de ventes non vérifiée. Pas d'exclusivité ni de contrôle éditorial. "
-               "Contribution encaissée uniquement après accord écrit. CelestBIP n'est ni une association reconnue "
-               "d'utilité publique, ni une offre d'investissement."),
+             P("L'activité est entièrement numérique : aucune séance, aucun atelier en direct et aucun déplacement. "
+               "Aucune promesse d'audience ou de ventes. Pas d'exclusivité ni de contrôle éditorial. CelestBIP "
+               "n'est ni une association reconnue d'utilité publique, ni une offre d'investissement."),
              P("Contact", h),
              P(f"Site : {cb.SITE_URL} · Profil : https://github.com/ceeentreprises-dev")]
     doc.build(story, onFirstPage=band, onLaterPages=band)

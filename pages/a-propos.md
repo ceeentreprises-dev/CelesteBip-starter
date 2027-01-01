@@ -11,9 +11,10 @@ Nous partons d'un constat : beaucoup de gens utilisent déjà l'IA sans savoir c
 
 ## Ce que nous faisons
 - Un guide PDF gratuit pour démarrer avec un assistant IA.
-- Des articles courts et pratiques, publiés chaque semaine.
-- Des séances individuelles et des ateliers en petit groupe, à tarif pilote.
-- Des ateliers offerts, financés par des partenaires, pour les publics peu servis.
+- Des articles courts et pratiques.
+- Des modèles et des outils numériques, gratuits ou payants, à télécharger.
+
+L'activité est entièrement numérique : aucune séance, aucun atelier et aucun déplacement ne sont proposés.
 
 ## Ce que nous ne faisons pas
 - Aucune promesse de résultat financier ou professionnel.
@@ -22,12 +23,11 @@ Nous partons d'un constat : beaucoup de gens utilisent déjà l'IA sans savoir c
 - CelestBIP n'est ni une association reconnue d'utilité publique, ni une offre d'investissement.
 
 ## Où nous en sommes
-Les premières offres ouvrent en novembre 2026. Nous n'avons pas encore de témoignages clients : nous les publierons, avec accord écrit, dès qu'il y en aura.
+Les premiers produits numériques sont en ligne. Nous n'avons pas encore de témoignages clients : nous les publierons, avec accord écrit, dès qu'il y en aura.
 
 ## Transparence
 - Le code est public sous licence MIT, sur GitHub.
 - Le journal d'activité daté est consultable dans le dépôt (docs/JOURNAL.md).
-- Les bilans des ateliers (participants, satisfaction) seront publiés après chaque action.
 
 ## Collaborer
-Associations, bibliothèques, coworkings, communes, entreprises : nous cherchons des partenaires pour organiser des ateliers. Le dossier partenaires est téléchargeable sur la page d'accueil.
+Associations, bibliothèques, coworkings, communes, entreprises : vous pouvez diffuser librement le guide gratuit ou proposer de financer un nouveau contenu. Les modalités figurent sur la page Partenaires.

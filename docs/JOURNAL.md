@@ -4,6 +4,7 @@ Seuls les faits vérifiables sont inscrits ici : date, action, résultat. Les ve
 
 | Date | Action | Résultat |
 |---|---|---|
+| 2027-01-01 | Offres numériques uniquement | Séance, atelier, adhésion et atelier PME retirés du site ; adhésion suspendue sur Gumroad (0 vente) ; quatre produits numériques affichés |
 | 2027-01-01 | Référencement technique | Données structurées, balises de partage par page, dates réelles dans le plan du site, annonce IndexNow après publication ; contrôles et 32 tests locaux réussis |
 | 2026-11-21 | Consigne permanente — Exploitation 100 % numérique | Règle du propriétaire enregistrée dans les consignes du dépôt : aucune prestation, animation, visite, visio, appel ou rédaction/envoi manuel d’e-mail de sa part ; anciens plans humains archivés, incompatibilités marchandes consignées, sans modification de produit ni envoi |
 | 2026-11-20 | Contrôle marchand — Gumroad | Le compte attendu et les quatre produits aux tarifs annoncés sont revérifiés en lecture seule ; compteurs cumulés à zéro vente et liste des versements vide, sans achat ni modification du compte |

@@ -18,4 +18,4 @@ Un courriel à reformuler, un plan de présentation, une recette avec ce qu'il r
 
 ## Pour aller plus loin
 - Téléchargez le guide gratuit CelestBIP pour configurer votre assistant pas à pas.
-- Réservez une séance pour appliquer ces règles à votre quotidien.
+- Complétez la politique d'usage de l'IA en une page, gratuite, depuis la rubrique Offres.

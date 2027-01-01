@@ -72,15 +72,14 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("evil.example", html)
         self.assertEqual(html.count("bientôt disponible"), 2)
 
-    def test_pme_workshop_is_displayed_without_payment_link(self):
-        offer = next(item for item in cb.OFFERS if item[0].startswith("Atelier PME"))
-        self.assertEqual(offer[0], "Atelier PME sur site (3 h, jusqu'à 12 personnes)")
-        self.assertEqual(offer[1], "900 CHF")
-        self.assertEqual(offer[3], "")
-        card = cb.offers_html([offer])
-        self.assertIn("900 CHF", card)
-        self.assertIn("bientôt disponible", card)
-        self.assertNotIn("href=", card)
+    def test_only_digital_products_are_offered(self):
+        cb.build()
+        for title, _, desc, url in cb.OFFERS:
+            self.assertTrue(url.startswith(cb.GUMROAD_PREFIX), title)
+            self.assertNotRegex((title + desc).lower(), r"séance|atelier|sur site|en direct")
+        index = (cb.DIST / "index.html").read_text(encoding="utf-8")
+        for permalink in ("lkeew", "ndevn", "xjbem"):
+            self.assertNotIn(permalink, index)
 
     def test_partners_page_is_generated_linked_and_in_sitemap(self):
         cb.build()
