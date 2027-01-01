@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bonplan-select-ch.vercel.app/sitemap.xml
