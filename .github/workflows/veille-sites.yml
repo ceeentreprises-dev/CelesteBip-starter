@@ -12,3 +12,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/veille_sites.py
+      - if: always()
+        run: python3 tools/mesure_lighthouse.py
