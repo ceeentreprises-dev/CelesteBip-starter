@@ -33,8 +33,10 @@ RELEASE = ROOT / "release"
 GUIDE = "installer-celestbip-soi-meme.pdf"
 ASSETS = ROOT / "assets"  # visuels statiques (tools/make_assets.py)
 PARTNERS_PDF = "dossier-partenaires.pdf"
+# Clé IndexNow : publique par conception, servie à côté des pages qu'elle couvre.
+INDEXNOW_KEY = "4e0b7a92c6d14f38a5179be3d2c8f60a"
 PUBLIC_FILES = ("index.html", "style.css", "hero.svg", GUIDE, "robots.txt", "sitemap.xml",
-                "favicon.svg", "og-image.png", PARTNERS_PDF)
+                "favicon.svg", "og-image.png", PARTNERS_PDF, INDEXNOW_KEY + ".txt")
 GAME = ROOT / "carpe-rush"
 # Export explicite : ni README, outils, captures, ni fichier privé ajouté au dossier.
 GAME_FILES = ("index.html", "css/style.css", "js/config.js", "js/storage.js",
@@ -451,14 +453,55 @@ def md_to_html(md: str) -> tuple:
     return title, meta, "\n".join(out)
 
 
-def page_html(title: str, desc: str, body: str, path: str) -> str:
+def json_ld(*nodes: dict) -> str:
+    """Données structurées Schema.org ; « < » échappé pour ne jamais fermer la balise."""
+    data = json.dumps({"@context": "https://schema.org", "@graph": list(nodes)}, ensure_ascii=False)
+    return '<script type="application/ld+json">' + data.replace("<", "\\u003c") + "</script>"
+
+
+def organization() -> dict:
+    return {"@type": "Organization", "@id": SITE_URL + "#organisation", "name": BRAND, "url": SITE_URL,
+            "logo": SITE_URL + "favicon.svg", "sameAs": ["https://github.com/ceeentreprises-dev"]}
+
+
+def home_ld() -> str:
+    return json_ld(organization(), {"@type": "WebSite", "@id": SITE_URL + "#site", "name": BRAND, "url": SITE_URL,
+                                    "inLanguage": "fr-CH", "publisher": {"@id": SITE_URL + "#organisation"}})
+
+
+def page_ld(title: str, desc: str, path: str, date: str = "") -> str:
+    """Fil d'Ariane partout ; BlogPosting seulement si une date réelle est publiée."""
+    url = SITE_URL + path
+    nodes = [organization(), {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE_URL},
+        {"@type": "ListItem", "position": 2, "name": title, "item": url}]}]
+    if date:
+        org = {"@id": SITE_URL + "#organisation"}
+        nodes.append({"@type": "BlogPosting", "headline": title, "description": desc, "datePublished": date,
+                      "inLanguage": "fr-CH", "mainEntityOfPage": url, "image": SITE_URL + "og-image.png",
+                      "author": org, "publisher": org})
+    return json_ld(*nodes)
+
+
+def article_date(meta: str) -> str:
+    match = re.match(r"\d{4}-\d{2}-\d{2}", meta)
+    return match.group() if match else ""
+
+
+def page_html(title: str, desc: str, body: str, path: str, date: str = "", index: bool = True) -> str:
     head = HTML_TEMPLATE.split("<main", 1)[0]
     head = (head.replace("<title>CelestBIP | Humain × IA</title>", f"<title>{escape(title)} | CelestBIP</title>")
             .replace("{{SITE_URL}}", SITE_URL)
             .replace(f'<link rel="canonical" href="{SITE_URL}">', f'<link rel="canonical" href="{SITE_URL}{path}">'))
     # Le lien d'évitement reste dans la page ; les rubriques du menu vont à l'accueil.
     head = re.sub(r'href="#(?!contenu")', 'href="index.html#', head)
-    head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + escape(desc), head)
+    for attribute, value in (('name="description"', desc), ('property="og:title"', f"{title} | {BRAND}"),
+                             ('property="og:description"', desc), ('property="og:url"', SITE_URL + path),
+                             ('property="og:type"', "article" if date else "website"),
+                             ('name="robots"', "index,follow" if index else "noindex,follow")):
+        head = re.sub(rf'(<meta {attribute} content=")[^"]*', lambda m: m.group(1) + escape(value), head)
+    if index:
+        head = head.replace("</head>", page_ld(title, desc, path, date) + "</head>")
     return (head + f'<main id="contenu" tabindex="-1"><section class="article"><div class="wrap narrow">{body}'
             '<p><a class="button" href="index.html#offres">Voir les offres</a> '
             f'<a class="button secondary" href="{GUIDE}" download>Guide PDF gratuit</a></p></div></section></main>'
@@ -522,7 +565,7 @@ def build() -> dict:
         f'<p>{escape(m.split("·", 1)[-1].strip())}</p></article>' for i, (f, t, m, _) in enumerate(arts, 1)))
     for f, t, m, body in arts:
         (DIST / f).write_text(page_html(t, m.split("·", 1)[-1].strip(),
-                                        f'<p class="eyebrow">{escape(m)}</p><h1>{escape(t)}</h1>{body}', f),
+                                        f'<p class="eyebrow">{escape(m)}</p><h1>{escape(t)}</h1>{body}', f, article_date(m)),
                               encoding="utf-8")
     (DIST / "merci.html").write_text(page_html(
         "Retour de commande", "Vérifier le statut de votre commande auprès du prestataire.",
@@ -531,7 +574,7 @@ def build() -> dict:
         "Consultez le statut et le reçu éventuel directement auprès du prestataire utilisé, notamment Gumroad.</p>"
         "<p>Si votre achat est confirmé par le prestataire, suivez les indications de son reçu "
         "pour la réservation, la livraison ou la suite de votre demande. Si le statut reste incertain, "
-        "vérifiez-le avant de recommencer le paiement.</p>", "merci.html"), encoding="utf-8")
+        "vérifiez-le avant de recommencer le paiement.</p>", "merci.html", index=False), encoding="utf-8")
     static = []
     for md in sorted(PAGES.glob("*.md")):
         t, m, body = md_to_html(md.read_text(encoding="utf-8"))
@@ -540,12 +583,16 @@ def build() -> dict:
             f'<p class="eyebrow">{escape(m)}</p><h1>{escape(t)}</h1>{body}', f"{md.stem}.html"), encoding="utf-8")
         static.append(f"{md.stem}.html")
     pages = [""] + [f for f, *_ in arts] + static + ["carpe-rush/"]
+    dates = {f: article_date(m) for f, _, m, _ in arts}  # lastmod uniquement quand la date est réelle
     for asset in ASSETS.glob("*"):
         (DIST / asset.name).write_bytes(asset.read_bytes())
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        + "".join(f"<url><loc>{SITE_URL}{p}</loc></url>" for p in pages) + "</urlset>\n", encoding="utf-8")
+        + "".join(f"<url><loc>{SITE_URL}{p}</loc>"
+                  + (f"<lastmod>{dates[p]}</lastmod>" if dates.get(p) else "") + "</url>" for p in pages) + "</urlset>\n", encoding="utf-8")
+    html = html.replace("</head>", home_ld() + "</head>", 1)
     (DIST / "index.html").write_text(html, encoding="utf-8")
+    (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (DIST / "style.css").write_text(CSS, encoding="utf-8")
     (DIST / "hero.svg").write_text(HERO_SVG, encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
@@ -593,7 +640,7 @@ def checks() -> list:
     check({f.relative_to(DIST / "carpe-rush").as_posix() for f in (DIST / "carpe-rush").rglob("*") if f.is_file()}
           == set(GAME_FILES), "game_export_allowlist")
     for f in PUBLIC_FILES:
-        check((DIST / f).stat().st_size > (10 if f == "robots.txt" else 80), f"nonempty_{f}")
+        check((DIST / f).stat().st_size > (10 if f.endswith(".txt") else 80), f"nonempty_{f}")
     return failures
 
 

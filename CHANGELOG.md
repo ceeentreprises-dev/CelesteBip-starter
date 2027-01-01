@@ -10,6 +10,7 @@
 - Générateur initial : une page et un guide PDF gratuit.
 
 ## Non publié
+- 1er janvier 2027 — Ajouter les données structurées Schema.org, des balises de partage propres à chaque page, la date réelle des articles dans le plan du site et l'annonce IndexNow des seules pages modifiées ; exclure la page de retour de commande des moteurs.
 - 21 novembre — Enregistrer la règle permanente d’exploitation 100 % numérique, sans prestation ni e-mail manuel du propriétaire ; archiver les anciens plans humains et consigner les offres incompatibles sans modifier de produit.
 - 20 novembre — Revérifier les quatre offres Gumroad et actualiser l'état marchand dans le plan d'action, le dossier et les instructions des agents.
 - 20 novembre — Empêcher Entrée et Espace de lancer une partie depuis le fond de la boutique, de l'aide ou des succès ; conserver le contrôle navigateur de régression.

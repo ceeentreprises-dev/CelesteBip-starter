@@ -2,7 +2,9 @@
 
 Lancer : python -m unittest discover -s tests -v
 """
+import importlib.util
 import json
+import re
 import hashlib
 import shutil
 import sys
@@ -163,6 +165,34 @@ class BuildTests(unittest.TestCase):
         self.assertIn("MIT License", licence)
         self.assertIn("Copyright (c) 2026 ceeentreprises-dev", licence)
         self.assertEqual(licence, (cb.ROOT / "LICENSE").read_text())
+
+    def test_structured_data_is_valid_and_dated_only_when_real(self):
+        cb.build()
+        for page in cb.DIST.rglob("*.html"):
+            html = page.read_text(encoding="utf-8")
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+            self.assertEqual(len(blocks), 0 if page.name == "merci.html" else 1, page.name)
+            for block in blocks:
+                self.assertEqual(json.loads(block)["@context"], "https://schema.org")
+        article = (cb.DIST / "article-01-cinq-regles.html").read_text(encoding="utf-8")
+        self.assertIn('"datePublished": "2026-11-15"', article)
+        self.assertIn(f'og:url" content="{cb.SITE_URL}article-01-cinq-regles.html"', article)
+        self.assertNotIn("BlogPosting", (cb.DIST / "a-propos.html").read_text(encoding="utf-8"))
+        self.assertNotIn("</script><b>", cb.json_ld({"name": "</script><b>"}))
+
+    def test_order_return_page_is_not_indexed(self):
+        cb.build()
+        self.assertIn('content="noindex,follow"', (cb.DIST / "merci.html").read_text(encoding="utf-8"))
+        self.assertIn('content="index,follow"', (cb.DIST / "a-propos.html").read_text(encoding="utf-8"))
+
+    def test_indexnow_key_and_urls(self):
+        cb.build()
+        self.assertEqual((cb.DIST / f"{cb.INDEXNOW_KEY}.txt").read_text(), cb.INDEXNOW_KEY)
+        spec = importlib.util.spec_from_file_location("indexnow", cb.ROOT / "tools/indexnow.py")
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        self.assertEqual(tool.public_urls(["index.html", "carpe-rush/index.html", "merci.html", "style.css"]),
+                         [cb.SITE_URL, cb.SITE_URL + "carpe-rush/"])
 
     def test_game_is_linked_and_in_sitemap(self):
         summary = cb.build()
